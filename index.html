@@ -1,189 +1,3137 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="wip.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="wip.">
 <meta name="theme-color" content="#F5F0E7">
 <title>wip.</title>
 <!-- Replace this file with your own icon. -->
-<link rel="apple-touch-icon" href="wip.-icon.jpg"><link rel="icon" href="wip.-icon.jpg">
+<link rel="apple-touch-icon" href="wip.-icon.jpg">
+<link rel="icon" href="wip.-icon.jpg">
+<!-- CSS｜介面樣式 -->
 <style>
-:root{--bg:#F5F0E7;--fg:#655044;--muted:color-mix(in srgb,var(--fg) 72%,var(--bg));--line:color-mix(in srgb,var(--fg) 33%,var(--bg));--soft:color-mix(in srgb,var(--fg) 7%,var(--bg));--selected:color-mix(in srgb,var(--fg) 14%,var(--bg));--white:color-mix(in srgb,var(--bg) 94%,white);font-family:"Comic Sans MS","Chalkboard SE",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg);font-size:16px}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fg);outline-offset:3px}button{border:1px solid var(--line);background:transparent;border-radius:13px;padding:10px 14px;min-height:44px}button.primary,.active-tab{background:var(--fg);color:var(--bg);border-color:var(--fg)}button.danger{border-color:#ad514f;color:#ad514f}.icon{border:0;padding:6px 10px;min-width:44px;min-height:44px;font-size:1.15rem}.plain{border:0;background:transparent}.add{border:1px dashed var(--fg);width:100%;padding:13px}.app{max-width:660px;margin:auto;min-height:100dvh;padding:0 18px calc(96px + env(safe-area-inset-bottom));}.app.detail{padding-bottom:calc(30px + env(safe-area-inset-bottom))}.header{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;min-height:80px;padding-top:env(safe-area-inset-top);gap:4px;text-align:center}.header h1{margin:0;font-size:1.8rem;overflow-wrap:anywhere;font-weight:700}.brand{font-size:2.65rem!important;line-height:1;letter-spacing:-.08em;padding-right:.08em;position:relative}.brand:after{content:"";display:block;width:34px;height:7px;border-bottom:2px solid var(--fg);border-radius:50%;margin:5px auto 0;transform:rotate(-4deg)}h2{font-size:1.15rem;margin:22px 0 10px}h3{font-size:1rem;margin:0}.muted,small{color:var(--muted)}small{font-size:.83rem}.row{display:flex;align-items:center;gap:10px;min-width:0}.spread{justify-content:space-between}.grow{flex:1;min-width:0}.stack{display:grid;gap:12px}.card{border:1px solid var(--line);border-radius:15px;padding:14px;background:color-mix(in srgb,var(--bg) 97%,var(--fg));min-width:0}.list{display:grid;gap:9px}.item{display:flex;gap:10px;align-items:center;padding:12px 10px;border:1px solid var(--line);border-radius:14px;min-width:0}.item.selected{background:var(--selected);border-color:var(--fg)}.item .open{display:flex;flex:1;gap:10px;align-items:center;text-align:left;border:0;padding:0;min-width:0}.item strong,.wrap{overflow-wrap:anywhere;white-space:pre-wrap}.arrow{font-size:1.2rem;color:var(--muted)}.grip{cursor:grab;touch-action:none;min-width:25px;min-height:42px;display:grid;place-items:center;color:var(--muted);font-size:1.1rem;user-select:none}.dragging{opacity:.45}.line{height:1px;background:var(--line);margin:16px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.section-head h2{margin:0}.status-dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;flex:none;margin:0 6px}.status-done{width:19px;height:19px;border:1.6px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font:700 13px/1 sans-serif;flex:none}.nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,660px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);gap:8px}.nav button{border:none;border-radius:12px;font-size:25px;position:relative;min-height:52px}.nav button.current{background:var(--soft)}.nav button.current:after{content:"";position:absolute;width:24px;height:3px;border-radius:10px;background:var(--fg);bottom:2px;left:calc(50% - 12px)}.empty{text-align:center;padding:30px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.pill{border-radius:999px}.label{display:block;font-size:.88rem;margin:0 0 5px;color:var(--muted)}input:not([type=checkbox]):not([type=color]),select,textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}textarea{resize:vertical;min-height:92px}input[type=color]{width:58px;height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px}input[type=checkbox]{accent-color:var(--fg);width:20px;height:20px;flex:none}label.check{display:flex;align-items:center;gap:8px;min-height:44px}.fields{display:grid;gap:12px}.kv{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}.kv:last-child{border:0}.kv span:last-child{text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}.total{text-align:center;margin:19px 0}.total strong{font-size:1.95rem;display:block;font-variant-numeric:tabular-nums}.progress{height:7px;background:var(--line);border-radius:100px;overflow:hidden;margin:8px auto;max-width:300px}.progress i{display:block;height:100%;background:var(--fg);border-radius:100px}.counter{text-align:center;margin:15px 0 20px}.big-count{font-size:clamp(65px,15vw,100px);font-weight:700;border:0;line-height:1.03;min-width:130px;padding:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.counter-controls{display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0}.count-plus{width:116px;height:116px;border-radius:50%;background:var(--fg);color:var(--bg);border:0;font-size:2.2rem;font-weight:700}.count-secondary{width:55px;height:55px;border-radius:50%;font-size:1.35rem;padding:0}.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--soft);display:block;flex:none}.placeholder{display:grid;place-items:center;font-size:25px}.gallery{display:flex;gap:10px;overflow:auto;padding:3px 0 8px;scroll-snap-type:x mandatory}.photo{flex:0 0 min(75%,250px);scroll-snap-align:start;position:relative;min-width:0}.photo img{width:100%;height:180px;object-fit:contain;background:var(--soft);border-radius:12px;cursor:zoom-in}.photo .controls{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}.photo .controls button{min-height:35px;min-width:35px;padding:4px;font-size:.85rem}.note-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.collapse{border:1px solid var(--line);border-radius:14px;overflow:hidden}.collapse summary{padding:14px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}.collapse summary::-webkit-details-marker{display:none}.collapse summary:after{content:"＋";margin-left:auto}.collapse[open] summary:after{content:"−"}.collapse .inside{padding:0 13px 14px}.search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,36%);gap:8px}.footer{text-align:center;margin-top:32px;padding:20px;font-size:.85rem;color:var(--muted)}dialog{width:min(94vw,520px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--fg);padding:20px;box-shadow:0 12px 45px #0003}dialog::backdrop{background:#29231f80}dialog h2{margin:0 0 15px}dialog .actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}dialog .error{color:#ad514f;white-space:pre-wrap;font-size:.9rem}#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw;font-size:.9rem;white-space:pre-wrap;box-shadow:0 4px 12px #0002}#toast[hidden]{display:none}.viewer{max-height:70dvh;max-width:100%;object-fit:contain}.photo-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.subtle{opacity:.75}.title-btn{border:none;padding:0;font-size:inherit;font-weight:inherit;min-height:0;overflow-wrap:anywhere}.tag{font-size:.8rem;background:var(--soft);padding:4px 8px;border-radius:99px}.sticky-actions{display:flex;gap:8px;flex-wrap:wrap}.sticky-actions button{flex:1}.nowrap{white-space:nowrap}@media(max-width:350px){.app{padding-left:12px;padding-right:12px}.counter-controls{gap:14px}.count-plus{width:100px;height:100px}.header h1{font-size:1.5rem}.photo{flex-basis:85%}}
+/* 01｜主題配色與字體 */
+:root {
+  --bg: #F5F0E7;
+  --fg: #655044;
+  --muted: color-mix(in srgb,var(--fg) 72%,var(--bg));
+  --line: color-mix(in srgb,var(--fg) 33%,var(--bg));
+  --soft: color-mix(in srgb,var(--fg) 7%,var(--bg));
+  --selected: color-mix(in srgb,var(--fg) 14%,var(--bg));
+  --white: color-mix(in srgb,var(--bg) 94%,white);
+  font-family: "Comic Sans MS","Chalkboard SE",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  font-size: 16px
+}
+
+/* 02｜基礎元件與操作回饋 */
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh
+}
+
+button,input,select,textarea {
+  font: inherit;
+  color: inherit
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action: manipulation
+}
+
+button:active {
+  transform: scale(.97)
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none
+}
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px
+}
+
+button {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 13px;
+  padding: 10px 14px;
+  min-height: 44px
+}
+
+button.primary,.active-tab {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg)
+}
+
+button.danger {
+  border-color: #ad514f;
+  color: #ad514f
+}
+
+.icon {
+  border: 0;
+  padding: 6px 10px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.15rem
+}
+
+.plain {
+  border: 0;
+  background: transparent
+}
+
+.add {
+  border: 1px dashed var(--fg);
+  width: 100%;
+  padding: 13px
+}
+
+/* 03｜版面配置、標題與清單 */
+.app {
+  max-width: 660px;
+  margin: auto;
+  min-height: 100dvh;
+  padding: 0 18px calc(96px + env(safe-area-inset-bottom));
+}
+
+.app.detail {
+  padding-bottom: calc(30px + env(safe-area-inset-bottom))
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 48px;
+  align-items: center;
+  min-height: 80px;
+  padding-top: env(safe-area-inset-top);
+  gap: 4px;
+  text-align: center
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  overflow-wrap: anywhere;
+  font-weight: 700
+}
+
+.brand {
+  font-size: 2.65rem!important;
+  line-height: 1;
+  letter-spacing: -.08em;
+  padding-right: .08em;
+  position: relative
+}
+
+.brand:after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 7px;
+  border-bottom: 2px solid var(--fg);
+  border-radius: 50%;
+  margin: 5px auto 0;
+  transform: rotate(-4deg)
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 22px 0 10px
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0
+}
+
+.muted,small {
+  color: var(--muted)
+}
+
+small {
+  font-size: .83rem
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0
+}
+
+.spread {
+  justify-content: space-between
+}
+
+.grow {
+  flex: 1;
+  min-width: 0
+}
+
+.stack {
+  display: grid;
+  gap: 12px
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  background: color-mix(in srgb,var(--bg) 97%,var(--fg));
+  min-width: 0
+}
+
+.list {
+  display: grid;
+  gap: 9px
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0
+}
+
+.item.selected {
+  background: var(--selected);
+  border-color: var(--fg)
+}
+
+.item .open {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  min-width: 0
+}
+
+.item strong,.wrap {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap
+}
+
+.arrow {
+  font-size: 1.2rem;
+  color: var(--muted)
+}
+
+.grip {
+  cursor: grab;
+  touch-action: none;
+  min-width: 25px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 1.1rem;
+  user-select: none
+}
+
+.dragging {
+  opacity: .45
+}
+
+.line {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 10px
+}
+
+.section-head h2 {
+  margin: 0
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  flex: none;
+  margin: 0 6px
+}
+
+.status-done {
+  width: 19px;
+  height: 19px;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font: 700 13px/1 sans-serif;
+  flex: none
+}
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%,660px);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  gap: 8px
+}
+
+.nav button {
+  border: none;
+  border-radius: 12px;
+  font-size: 25px;
+  position: relative;
+  min-height: 52px
+}
+
+.nav button.current {
+  background: var(--soft)
+}
+
+.nav button.current:after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--fg);
+  bottom: 2px;
+  left: calc(50% - 12px)
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 12px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 16px
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px
+}
+
+.pill {
+  border-radius: 999px
+}
+
+.label {
+  display: block;
+  font-size: .88rem;
+  margin: 0 0 5px;
+  color: var(--muted)
+}
+
+input:not([type=checkbox]):not([type=color]),select,textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  min-height: 44px
+}
+
+textarea {
+  resize: vertical;
+  min-height: 92px
+}
+
+input[type=color] {
+  width: 58px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px
+}
+
+input[type=checkbox] {
+  accent-color: var(--fg);
+  width: 20px;
+  height: 20px;
+  flex: none
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px
+}
+
+.fields {
+  display: grid;
+  gap: 12px
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem
+}
+
+.kv:last-child {
+  border: 0
+}
+
+.kv span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap
+}
+
+.total {
+  text-align: center;
+  margin: 19px 0
+}
+
+.total strong {
+  font-size: 1.95rem;
+  display: block;
+  font-variant-numeric: tabular-nums
+}
+
+.progress {
+  height: 7px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  margin: 8px auto;
+  max-width: 300px
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  border-radius: 100px
+}
+
+/* 04｜計數器及進度 */
+.counter {
+  text-align: center;
+  margin: 15px 0 20px
+}
+
+.big-count {
+  font-size: clamp(65px,15vw,100px);
+  font-weight: 700;
+  border: 0;
+  line-height: 1.03;
+  min-width: 130px;
+  padding: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 16px 0
+}
+
+.count-plus {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  border: 0;
+  font-size: 2.2rem;
+  font-weight: 700
+}
+
+.count-secondary {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  padding: 0
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--soft);
+  display: block;
+  flex: none
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 25px
+}
+
+/* 05｜圖片與相簿 */
+.gallery {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  padding: 3px 0 8px;
+  scroll-snap-type: x mandatory
+}
+
+.photo {
+  flex: 0 0 min(75%,250px);
+  scroll-snap-align: start;
+  position: relative;
+  min-width: 0
+}
+
+.photo img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--soft);
+  border-radius: 12px;
+  cursor: zoom-in
+}
+
+.photo .controls {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  flex-wrap: wrap
+}
+
+.photo .controls button {
+  min-height: 35px;
+  min-width: 35px;
+  padding: 4px;
+  font-size: .85rem
+}
+
+.note-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55
+}
+
+.collapse {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden
+}
+
+.collapse summary {
+  padding: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  list-style: none
+}
+
+.collapse summary::-webkit-details-marker {
+  display: none
+}
+
+.collapse summary:after {
+  content: "＋";
+  margin-left: auto
+}
+
+.collapse[open] summary:after {
+  content: "−"
+}
+
+.collapse .inside {
+  padding: 0 13px 14px
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(110px,36%);
+  gap: 8px
+}
+
+.footer {
+  text-align: center;
+  margin-top: 32px;
+  padding: 20px;
+  font-size: .85rem;
+  color: var(--muted)
+}
+
+/* 06｜彈出視窗與表單 */
+dialog {
+  width: min(94vw,520px);
+  max-height: 85dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 12px 45px #0003
+}
+
+dialog::backdrop {
+  background: #29231f80
+}
+
+dialog h2 {
+  margin: 0 0 15px
+}
+
+dialog .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px
+}
+
+dialog .error {
+  color: #ad514f;
+  white-space: pre-wrap;
+  font-size: .9rem
+}
+
+#toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: 12px;
+  z-index: 50;
+  max-width: 90vw;
+  font-size: .9rem;
+  white-space: pre-wrap;
+  box-shadow: 0 4px 12px #0002
+}
+
+#toast[hidden] {
+  display: none
+}
+
+.viewer {
+  max-height: 70dvh;
+  max-width: 100%;
+  object-fit: contain
+}
+
+.photo-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap
+}
+
+.subtle {
+  opacity: .75
+}
+
+.title-btn {
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  min-height: 0;
+  overflow-wrap: anywhere
+}
+
+.tag {
+  font-size: .8rem;
+  background: var(--soft);
+  padding: 4px 8px;
+  border-radius: 99px
+}
+
+.sticky-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.sticky-actions button {
+  flex: 1
+}
+
+.nowrap {
+  white-space: nowrap
+}
+
+/* 07｜手機與寬螢幕適配 */
+@media(max-width:350px) {
+  .app {
+    padding-left: 12px;
+    padding-right: 12px
+  }
+  .counter-controls {
+    gap: 14px
+  }
+  .count-plus {
+    width: 100px;
+    height: 100px
+  }
+  .header h1 {
+    font-size: 1.5rem
+  }
+  .photo {
+    flex-basis: 85%
+  }
+}
 </style>
 </head>
-<body><main id="app" class="app"></main><nav id="nav" class="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status" hidden></div><input id="backup-file" type="file" accept=".zip,application/zip" hidden>
+<body>
+<!-- App shell｜頁面、導覽、對話框 -->
+<main id="app" class="app">
+</main>
+<nav id="nav" class="nav" aria-label="Navigation">
+</nav>
+<dialog id="modal">
+</dialog>
+<div id="toast" role="status" hidden>
+</div>
+<input id="backup-file" type="file" accept=".zip,application/zip" hidden>
+<!-- JavaScript｜資料、介面與功能 -->
 <script>
 "use strict";
-const KEY="wip.data.v1", DB="wip.images.v1", SCHEMA=1, $=s=>document.querySelector(s);
-const dict={
-projects:["作品","Projects"],stash:["材料庫","Stash"],settings:["設定","Settings"],inProgress:["編織中","In Progress"],completed:["已完成","Completed"],addProject:["新增作品","Add Project"],name:["名稱","Name"],projectName:["作品名稱","Project name"],save:["儲存","Save"],cancel:["取消","Cancel"],delete:["刪除","Delete"],edit:["編輯","Edit"],back:["返回","Back"],confirm:["確認","Confirm"],rows:["行","rows"],totalRows:["總行數","Total Rows"],target:["目標行數","Target rows"],segment:["分段","Segment"],segments:["分段紀錄","Segments"],addSegment:["新增分段","Add Segment"],currentRows:["目前行數","Current rows"],reset:["重置分段","Reset segment"],done:["標記完成","Mark complete"],undoDone:["取消完成","Mark in progress"],noTarget:["不設定目標","No target"],manualTarget:["手動設定整體目標","Manual target"],autoTarget:["自動加總分段目標","Sum segment targets"],overallTarget:["整體目標","Overall target"],info:["作品資訊","Project Info"],notes:["備註","Notes"],note:["備註","Note"],addNote:["新增備註","Add Note"],title:["標題","Title"],content:["內容","Content"],general:["基本資訊","General"],kind:["作品類型","Project type"],method:["編織方式","Technique"],knit:["棒針","Knitting"],crochet:["鉤針","Crochet"],mixed:["混合編織","Mixed"],other:["其他","Other"],start:["開始日期","Start date"],end:["完成日期","Completion date"],pattern:["織圖名稱","Pattern name"],source:["織圖來源／網址","Pattern source / URL"],size:["實際完成尺寸","Finished dimensions"],tools:["工具","Tools"],yarn:["線材","Yarn"],cost:["材料費用","Material costs"],custom:["自訂資訊","Custom fields"],addField:["新增欄位","Add Field"],field:["欄位名稱","Field name"],value:["內容","Value"],addTool:["新增工具","Add Tool"],addYarn:["新增線材","Add Yarn"],toolName:["工具名稱","Tool name"],yarnName:["線材名稱","Yarn name"],spec:["規格／針號","Size"],brand:["品牌","Brand"],color:["色號","Color code"],colorName:["色號名稱","Color name"],addColor:["新增色號","Add Color"],fiber:["材質","Fiber"],gramsPer:["每球重量 (g)","Grams per ball"],metersPer:["每球長度 (m)","Meters per ball"],ballsUsed:["使用球數","Balls used"],weightUsed:["實際使用重量 (g)","Actual weight used (g)"],purpose:["用途／備註","Use / notes"],amount:["金額","Amount"],addCost:["新增費用","Add Cost"],totalCost:["總材料費用","Total material cost"],manual:["手動新增","Add manually"],fromStash:["從材料庫選取","Select from Stash"],fromPurchase:["帶入購買價格","Use purchase price"],noItems:["尚無紀錄","No records yet"],photos:["照片","Photos"],addPhoto:["新增照片","Add Photos"],cover:["封面","Cover"],highQuality:["高畫質（2400 px）","High quality (2400 px)"],photoQuality:["圖片畫質","Image quality"],standard:["標準（1600 px）","Standard (1600 px)"],viewCounts:["計數紀錄","Counting history"],awake:["螢幕常亮","Keep screen awake"],awakeUnsupported:["此裝置或瀏覽器不支援螢幕常亮，仍可正常計數。","Screen wake lock is unavailable here; counting still works."],language:["語言","Language"],bg:["背景色","Background color"],fg:["文字與重點色","Text & accent color"],resetColors:["恢復預設配色","Reset Colors"],data:["資料管理","Data Management"],export:["匯出備份","Export Backup"],import:["匯入備份","Import Backup"],clear:["清除所有資料","Clear All Data"],lastBackup:["上次備份","Last backup"],search:["搜尋","Search"],sort:["排序","Sort"],hand:["手動排序","Manual order"],byName:["名稱","Name"],byBrand:["品牌","Brand"],byStock:["庫存","Stock"],bySize:["針號","Size"],all:["全部","All"],inStock:["有庫存","In stock"],outStock:["已用完","Used up"],stockUnknown:["未記錄庫存","Stock not recorded"],stock:["目前庫存","Current stock"],equivalent:["等效球數","Equivalent balls"],balls:["球","balls"],gram:["重量 (g)","Weight (g)"],quantity:["數量","Quantity"],unit:["單位","Unit"],stockAdd:["增加庫存","Add Stock"],stockRemove:["減少庫存","Remove Stock"],stockAdjust:["校正庫存","Adjust Stock"],reason:["原因／備註","Reason / notes"],stockHistory:["庫存異動紀錄","Stock History"],purchaseHistory:["購買紀錄","Purchase History"],addPurchase:["新增購買紀錄","Add Purchase"],purchaseDate:["購買日期","Purchase date"],purchaseQty:["購買數量","Purchase quantity"],unitPrice:["每球價格","Price per ball"],purchaseTotal:["購買總額","Purchase total"],currency:["幣別","Currency"],store:["店家名稱","Store"],autoTotal:["自動計算總額","Calculate total automatically"],syncStock:["同步增加庫存","Add to stock"],related:["相關作品","Related Projects"],type:["工具類型","Tool type"],length:["長度","Length"],owned:["持有數量","Quantity owned"],price:["購買價格","Purchase price"],storeUrl:["購買處／網址","Store / URL"],addCategory:["新增分類","Add Category"],hook:["鉤針","Crochet hooks"],straight:["直棒針","Straight needles"],circular:["環形棒針","Circular needles"],double:["雙頭棒針","Double-pointed needles"],interchange:["可替換式輪針","Interchangeable needles"],deduct:["扣除線材庫存","Deduct yarn stock"],skip:["不扣除","Skip"],deductInfo:["選擇要更新的線材；未勾選不扣除。已扣除的用量只需調整差額。","Choose yarn to update. Previously deducted usage is adjusted only by the difference."],used:["使用量","Usage"],previous:["已扣除","Previously deducted"],difference:["差額","Difference"],invalid:["請檢查輸入資料。","Please check the entered values."],confirmDelete:["確定刪除此紀錄？此操作無法復原。","Delete this record? This cannot be undone."],confirmReset:["確定將此分段行數歸零並取消完成標記？","Reset rows to zero and clear completion? "],confirmClear1:["確定清除 wip. 的所有資料及照片？","Clear all wip. records and photos?"],confirmClear2:["此操作無法復原。請確認已備份。","This cannot be undone. Confirm you have a backup."],saved:["已儲存","Saved"],failed:["儲存失敗，請先備份並確認儲存空間。","Save failed. Back up and check storage space."],stockError:["庫存不足或單位無法換算。","Insufficient stock or units cannot be converted."],backupInvalid:["備份無效或版本不相容，未變更目前資料。","Invalid or incompatible backup. Current data is unchanged."],restore1:["備份通過檢查。還原將覆蓋目前所有 wip. 資料。","Backup verified. Restore will replace all current wip. data."],restore2:["已產生目前資料的備份下載。請確認已保存該檔案，再繼續覆蓋。","A backup download of current data was created. Confirm it is saved before replacing."],restoreDone:["還原完成","Restore complete"],backupDone:["已產生備份下載，請確認已保存檔案。","Backup download created. Please confirm the file is saved."],backupUnavailable:["無法完成備份／還原。原資料未經確認不會清除。","Could not complete backup/restore. Original data is not cleared without confirmation."],selectYarn:["選擇線材與色號","Select yarn and color"],selectTool:["選擇工具","Select tool"],none:["無","None"],more:["更多選項","More options"],untitled:["未命名","Untitled"],initialSegment:["主要計數","Main counter"],unavailable:["來源已移除","Source removed"],override:["個別色號規格（選填）","Color-specific specifications (optional)"],noMatch:["找不到符合的紀錄","No matching records"],completeDate:["完成日期","Completion date"],costNote:["若來源為外幣，請自行換算為新台幣。","For foreign currencies, enter your own converted TWD amount."],linked:["已連結材料庫","Linked to Stash"],clearDate:["取消完成將清除完成日期，保留照片與計數。","Reopening clears the completion date but keeps photos and counts."],moveUp:["上移","Move up"],moveDown:["下移","Move down"],photoFailed:["圖片無法讀取或儲存。","Could not read or save image."],purchaseEditStock:["同步調整原購買紀錄的庫存差額","Adjust the stock difference for this purchase"],deletePurchaseStock:["刪除購買紀錄時，是否同時撤銷原本增加的庫存？","Also reverse the original stock addition?"],stockCorrection:["已校正","Adjusted"],reviewStock:["更新／調整庫存","Update / adjust stock"],date:["日期","Date"],keep:["保留","Keep"],remove:["移除","Remove"],unknown:["未設定","Not set"],choose:["選擇","Choose"],close:["關閉","Close"],duplicate:["此名稱已存在","This name already exists"],noStockChange:["無庫存異動","No stock change"],selectPhoto:["選擇圖片","Choose images"],lastBackupUnknown:["尚未備份","Not yet backed up"],version:["版本","Version"],completeWarning:["完成後可新增成品照片，也可以隨時恢復編織中。","After completion you can add finished photos or reopen the project."],stockUnitUnknown:["未知每球重量時，球數與重量分開保存，不會強制換算。","Without ball weight, balls and grams stay separate; no forced conversion."],purchaseRecordOnly:["只保留購買紀錄","Keep purchase record only"],deleteAllYarn:["刪除此款線材及所有色號？已引用的作品資訊仍保留。","Delete this yarn and all colors? Project snapshots are retained."],deleteUsage:["刪除使用紀錄時，已扣除的庫存不會自動退回。請先調整庫存（如需）。","Deleting usage does not automatically return deducted stock. Adjust stock first if needed."],noColor:["未指定色號","Unspecified color"],selectPurchase:["選擇購買紀錄","Select purchase"],materialName:["材料名稱","Material name"]};
-const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
-const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
-const fresh=()=>({schemaVersion:SCHEMA,settings:{lang:(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en",bg:"#F5F0E7",fg:"#655044",awake:true,lastBackup:null},projects:[],yarns:[],tools:[],categories:["hook","straight","circular","double","interchange","other"].map(id=>({id,builtin:true})),deductions:{}});
-let D;try{D=JSON.parse(localStorage.getItem(KEY)||"null")||fresh();if(D.schemaVersion!==SCHEMA)throw Error("Version");}catch(e){D=fresh();setTimeout(()=>toast("讀取資料失敗 / Could not read saved data"),100)}
-const t=k=>dict[k]?.[D.settings.lang==="zh"?0:1]||k;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>Number(v)||0, rounded=v=>Math.round(v*10000)/10000, fmt=v=>Number(v).toLocaleString(D.settings.lang==="zh"?"zh-TW":"en",{maximumFractionDigits:4}), isNum=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0;
-const clone=o=>JSON.parse(JSON.stringify(o));
-function save(){localStorage.setItem(KEY,JSON.stringify(D))}
-function change(fn,refresh=true){let old=clone(D);try{fn();save();if(refresh)render();return true}catch(e){D=old;toast(e.message===t("stockError")?e.message:t("failed"));return false}}
-let route={page:"projects"},trail=[],stashTab="yarn",showCompleted=true,yarnSearch="",toolSearch="",yarnSort="hand",toolSort="bySize",stockFilter="all",openYarns=new Set(),openSections=new Set(["general"]),countsOpen=false,modalResolve=null,toastTimer,lock=null,dbPromise=null,objectUrls=[];
-function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4000)}
-function applyTheme(){document.documentElement.style.setProperty("--bg",D.settings.bg);document.documentElement.style.setProperty("--fg",D.settings.fg);document.documentElement.lang=D.settings.lang==="zh"?"zh-Hant":"en";document.querySelector('meta[name=theme-color]').content=D.settings.bg}
-const P=()=>D.projects.find(x=>x.id===route.pid), Y=()=>D.yarns.find(x=>x.id===route.yid), C=()=>Y()?.colors.find(x=>x.id===route.cid), T=()=>D.tools.find(x=>x.id===route.tid);
-const total=p=>p.segments.reduce((a,s)=>a+s.rows,0), target=p=>p.targetMode==="manual"?p.target:p.targetMode==="auto"?p.segments.reduce((a,s)=>a+(s.target||0),0):0;
-const status=done=>done?'<span class="status-done" aria-label="'+t("completed")+'">✓</span>':'<span class="status-dot" aria-label="'+t("inProgress")+'"></span>';
-const btn=(label,action,cls="",attrs="")=>'<button type="button" class="'+cls+'" data-action="'+esc(action)+'" '+attrs+'>'+esc(label)+'</button>';
-const add=(label,action)=>btn("＋ "+label,action,"add");
-const blank=()=>'<div class="empty">'+t("noItems")+'</div>';
-const detail=(page,params={})=>{trail.push({...route});route={page,...params};countsOpen=false;render();window.scrollTo(0,0)};
-function back(){route=trail.pop()||{page:"projects"};render();window.scrollTo(0,0)}
-function root(page){trail=[];route={page};render();window.scrollTo(0,0)}
-function heading(title,right="",brand=false){return '<header class="header">'+(trail.length?btn("‹","back","icon",'aria-label="'+t("back")+'"'):"<span></span>")+'<h1 class="'+(brand?"brand":"")+'">'+title+'</h1>'+(right||"<span></span>")+'</header>'}
-function section(title,body,right=""){return '<div class="section-head"><h2>'+esc(title)+'</h2>'+right+'</div>'+body}
-function kv(label,value,link=false){if(value===undefined||value===null||value==="")return "";let txt=esc(value);if(link&&/^https?:\/\//i.test(String(value)))txt='<a style="color:inherit" target="_blank" rel="noopener noreferrer" href="'+esc(value)+'">'+txt+'</a>';return '<div class="kv"><span class="muted">'+esc(label)+'</span><span>'+txt+'</span></div>'}
-function progress(r,g){return g>0?'<div class="progress"><i style="width:'+Math.min(r/g*100,100)+'%"></i></div><small>'+fmt(r/g*100)+'%</small>':""}
-function thumb(ref,emoji="🧶"){return ref?'<img class="thumb" data-img="'+esc(ref)+'" alt="">':'<span class="thumb placeholder">'+emoji+'</span>'}
-function cover(o){return o.cover&&o.photos?.includes(o.cover)?o.cover:o.photos?.[0]}
-function formField(key,label,type="text",opts={}){return {key,label,type,...opts}}
-const F=formField;
-function fieldsHtml(fields,values){return fields.map(f=>{let v=values[f.key]??f.default??"";let common=' name="'+esc(f.key)+'" '+(f.required?"required ":"")+(f.type==="number"?'min="'+(f.min??0)+'" step="'+(f.step??"any")+'" ':"");let input=f.type==="textarea"?'<textarea '+common+'>'+esc(v)+'</textarea>':f.type==="select"?'<select '+common+'>'+f.options.map(o=>'<option value="'+esc(o[0])+'" '+(String(v)===String(o[0])?"selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select>':f.type==="checkbox"?'<label class="check"><input type="checkbox" name="'+esc(f.key)+'" '+(v?"checked":"")+'> '+esc(f.label)+'</label>':'<input type="'+esc(f.type)+'" '+common+' value="'+esc(v)+'" '+(f.type==="number"?'inputmode="decimal"':"")+'>';return f.type==="checkbox"?input:'<label><span class="label">'+esc(f.label)+'</span>'+input+'</label>'}).join("")}
-function modalClose(v){const m=$("#modal");if(m.open)m.close();m.innerHTML="";let r=modalResolve;modalResolve=null;if(r)r(v)}
-function modalOpen(html){if(modalResolve)modalClose(null);let m=$("#modal");m.innerHTML=html;m.showModal();return new Promise(r=>modalResolve=r)}
-async function ask(title,message,ok=t("confirm")){let p=modalOpen('<h2>'+esc(title)+'</h2><p class="wrap">'+esc(message)+'</p><div class="actions"><button data-modal="cancel">'+t("cancel")+'</button><button class="primary" data-modal="yes">'+esc(ok)+'</button></div>');return !!await p}
-async function form(title,fields,values={},opts={}){let p=modalOpen('<h2>'+esc(title)+'</h2><form id="editor" class="fields">'+(opts.intro?'<small>'+esc(opts.intro)+'</small>':"")+fieldsHtml(fields,values)+(opts.extra||"")+'<div class="error" role="alert"></div><div class="actions"><button type="button" data-modal="cancel">'+t("cancel")+'</button><button class="primary" type="submit">'+t("save")+'</button></div></form>');const f=$("#editor");if(opts.setup)opts.setup(f);f.addEventListener("submit",e=>{e.preventDefault();let result={};for(const a of fields){const el=f.elements[a.key];if(!el)continue;let v=a.type==="checkbox"?el.checked:el.value.trim();if(a.type==="number")v=v===""?null:Number(v);if(a.required&&(v===""||v===null)){f.querySelector(".error").textContent=t("invalid");return}if(a.type==="number"&&v!==null&&(!isNum(v)||(a.step===1&&!Number.isSafeInteger(v)))){f.querySelector(".error").textContent=t("invalid");return}result[a.key]=v}let error=opts.validate?.(result);if(error){f.querySelector(".error").textContent=error;return}modalClose(result)});return await p}
-async function choose(title,items,intro=""){let p=modalOpen('<h2>'+esc(title)+'</h2>'+(intro?'<p class="muted">'+esc(intro)+'</p>':"")+'<div class="list">'+(items.length?items.map((r,i)=>'<button style="text-align:left" data-choice="'+i+'">'+esc(r.label)+(r.sub?'<br><small>'+esc(r.sub)+'</small>':"")+'</button>').join(""):blank())+'</div><div class="actions"><button data-modal="cancel">'+t("cancel")+'</button></div>');let i=await p;return typeof i==="number"?items[i]:null}
-$("#modal").addEventListener("click",e=>{let b=e.target.closest("[data-modal],[data-choice]");if(!b)return;if(b.dataset.modal)modalClose(b.dataset.modal==="yes");else modalClose(Number(b.dataset.choice))});$("#modal").addEventListener("cancel",e=>{e.preventDefault();modalClose(null)});
-function render(){applyTheme();let a=$("#app"),nav=$("#nav");a.classList.toggle("detail",trail.length>0);nav.hidden=trail.length>0;nav.style.display=trail.length?"none":"grid";nav.innerHTML=[["projects","🧶"],["stash","🧺"],["settings","⚙️"]].map(([p,e])=>btn(e,"root:"+p,route.page===p?"current":"",'aria-label="'+t(p)+'" title="'+t(p)+'"')).join("");let result=({projects:renderProjects,project:renderProject,info:renderInfo,notes:renderNotes,stash:renderStash,yarn:renderYarn,color:renderColor,tool:renderTool,settings:renderSettings})[route.page]?.();a.innerHTML=result||heading("wip.", "",true)+blank();wireDrag();hydrateImages();syncWake()}
-function renderProjects(){let list=done=>D.projects.filter(p=>p.done===done).map(p=>'<div class="item" data-id="'+p.id+'"><span class="grip" data-grip aria-label="'+t("sort")+'">⋮⋮</span><button class="open" data-action="openProject:'+p.id+'">'+status(p.done)+'<span class="grow"><strong>'+esc(p.name)+'</strong><br><small>'+(done?esc(p.info.end||t("completed")):fmt(total(p))+(target(p)>0?" / "+fmt(target(p)):"")+" "+t("rows"))+'</small></span><span class="arrow">›</span></button></div>').join("");return heading("work in progress","",false)+section(t("inProgress"),'<div class="list" data-sort="projectOpen">'+(list(false)||blank())+'</div>')+'<div style="margin-top:12px">'+add(t("addProject"),"newProject")+'</div><div class="line"></div><button class="plain row spread" style="width:100%;padding-left:0;text-align:left" data-action="toggleCompleted"><h3>'+t("completed")+' · '+D.projects.filter(p=>p.done).length+'</h3><span>'+(showCompleted?"⌃":"⌄")+'</span></button>'+(showCompleted?'<div class="list" data-sort="projectDone">'+(list(true)||blank())+'</div>':"")}
-function segmentEdit(p,s){return form(t("edit")+" "+t("segment"),[F("name",t("name"),"text",{required:true}),F("rows",t("currentRows"),"number",{required:true,step:1}),F("target",t("target"),"number",{step:1,min:1}),F("done",t("completed"),"checkbox")],s)}
-function renderProject(){let p=P();if(!p)return heading(t("projects"))+blank();let s=p.segments.find(x=>x.id===p.active)||p.segments[0],g=target(p),sum=total(p),title='<button class="title-btn" data-action="renameProject">'+esc(p.name)+'</button>';let menu=btn("⋯","projectMenu","icon",'aria-label="'+t("more")+'"');let top=heading(title,menu)+'<div class="pair">'+btn("ⓘ "+t("info"),"projectInfo")+btn("▤ "+t("notes"),"projectNotes")+'</div>';let totals='<div class="total"><button class="plain" data-action="overallTarget"><small>'+t("totalRows")+'</small><strong>'+fmt(sum)+(g>0?" / "+fmt(g):"")+'</strong>'+progress(sum,g)+'</button>'+(p.targetMode==="auto"&&p.segments.some(x=>!x.target)?'<small style="display:block">'+p.segments.filter(x=>x.target).length+'/'+p.segments.length+' '+(D.settings.lang==="zh"?"段已設定目標":"segments have targets")+'</small>':"")+'</div>';let segList='<div class="list" data-sort="segments">'+p.segments.map(x=>'<div class="item '+(x.id===s.id?"selected":"")+'" data-id="'+x.id+'"><span class="grip" data-grip>⋮⋮</span><button class="icon" data-action="toggleSegment:'+x.id+'" aria-label="'+t(x.done?"undoDone":"done")+'">'+status(x.done)+'</button><button class="open" data-action="selectSegment:'+x.id+'"><span class="grow wrap">'+esc(x.name)+'</span><span>'+fmt(x.rows)+(x.target?" / "+fmt(x.target):"")+'</span></button>'+btn("⋯","segmentMenu:"+x.id,"icon",'aria-label="'+t("edit")+'"')+'</div>').join("")+'</div>';
-if(p.done)return top+'<div class="total">'+status(true)+' <strong style="font-size:1.25rem">'+t("completed")+'</strong><small>'+esc(p.info.start||"")+(p.info.start&&p.info.end?" — ":"")+esc(p.info.end||"")+'</small></div>'+gallery(p,"project",true)+totals+btn((countsOpen?"⌃ ":"⌄ ")+t("viewCounts"),"toggleCounts","add")+(countsOpen?'<div style="margin-top:12px">'+segList+'</div>':"")+'<div class="line"></div>'+btn(t("undoDone"),"reopenProject","add");
-return top+totals+'<div class="counter"><div class="row" style="justify-content:center">'+btn("☀", "wakeToggle","icon",'aria-label="'+t("awake")+'" title="'+t("awake")+'" aria-pressed="'+D.settings.awake+'" style="opacity:'+(D.settings.awake?1:.45)+'"')+'<button class="plain" data-action="segmentMenu:'+s.id+'">'+esc(s.name)+'</button></div><button class="big-count" data-action="editSegment:'+s.id+'" aria-label="'+t("currentRows")+'">'+fmt(s.rows)+'</button>'+(s.target?'<div><small>'+t("target")+': '+fmt(s.target)+'</small>'+progress(s.rows,s.target)+'</div>':"")+'<div class="counter-controls">'+btn("−1","count:-1","count-secondary")+btn("+1","count:1","count-plus")+btn("＋▤","newSegment","count-secondary",'aria-label="'+t("addSegment")+'" title="'+t("addSegment")+'"')+'</div><small>'+t("awake")+" "+(D.settings.awake?"●":"○")+'</small></div><div class="line"></div>'+ (p.segments.length>1?section(t("segments"),segList):"")+'<div class="stack" style="margin-top:15px">'+btn(t("done"),"completeProject","add")+'</div>'}
-const baseFields=()=>[F("kind",t("kind")),F("method",t("method"),"select",{options:[["",t("none")],...["knit","crochet","mixed","other"].map(k=>[k,t(k)])]}),F("start",t("start"),"date"),F("end",t("end"),"date"),F("pattern",t("pattern")),F("source",t("source")),F("size",t("size"))];
-const projectToolFields=()=>[F("name",t("toolName"),"text",{required:true}),F("spec",t("spec")),F("brand",t("brand"))];
-const projectYarnFields=()=>[F("name",t("yarnName"),"text",{required:true}),F("brand",t("brand")),F("color",t("color")),F("gramsPer",t("gramsPer"),"number"),F("metersPer",t("metersPer"),"number"),F("ballsUsed",t("ballsUsed"),"number"),F("weightUsed",t("weightUsed"),"number"),F("note",t("purpose"),"textarea")];
-const customFields=()=>[F("name",t("field"),"text",{required:true}),F("value",t("value"),"textarea")];
-const costFields=()=>[F("name",t("materialName"),"text",{required:true}),F("amount",t("amount")+" (NT$)","number",{required:true}),F("note",t("note"),"textarea")];
-function fieldsView(fields,o){return fields.map(f=>{let v=o[f.key];if(f.type==="select")v=f.options.find(r=>r[0]===v)?.[1]||v;return kv(f.label,v,f.key==="source"||f.key==="storeUrl")}).join("")}
-function recordList(records,group,fields){return '<div class="list">'+(records.map(o=>'<div class="card"><div class="row spread"><strong class="wrap">'+esc(o.name||o.title||t("untitled"))+'</strong>'+btn("⋯","recordMenu:"+group+":"+o.id,"icon")+'</div>'+fieldsView(fields.filter(f=>f.key!=="name"),o)+(o.sourceId?'<small>'+t("linked")+'</small>':"")+'</div>').join("")||blank())+'</div><div style="margin-top:10px">'+add(t(({tools:"addTool",yarn:"addYarn",costs:"addCost",custom:"addField"})[group]||"addField"),"newRecord:"+group)+'</div>'}
-function collapse(id,label,body,summary=""){return '<details class="collapse" data-section="'+id+'" '+(openSections.has(id)?"open":"")+'><summary>'+esc(label)+(summary?' <small>'+esc(summary)+'</small>':"")+'</summary><div class="inside">'+body+'</div></details>'}
-function renderInfo(){let p=P();if(!p)return heading(t("info"))+blank();return heading(t("info"))+'<h2 style="text-align:center">'+esc(p.name)+'</h2><div class="stack">'+collapse("general",t("general"),fieldsView(baseFields(),p.info)+btn(t("edit"),"editInfo","add"))+collapse("tools",t("tools"),recordList(p.tools,"tools",projectToolFields()),String(p.tools.length))+collapse("yarn",t("yarn"),recordList(p.yarn,"yarn",projectYarnFields()),String(p.yarn.length))+collapse("costs",t("cost"),'<div class="total"><small>'+t("totalCost")+'</small><strong>NT$ '+fmt(p.costs.reduce((a,c)=>a+c.amount,0))+'</strong></div>'+recordList(p.costs,"costs",costFields())+'<div style="margin-top:8px">'+btn(t("fromPurchase"),"costFromPurchase","add")+'</div>')+collapse("custom",t("custom"),recordList(p.custom,"custom",customFields()),String(p.custom.length))+'</div>'}
-function renderNotes(){let p=P();if(!p)return heading(t("notes"))+blank();return heading(t("notes"),btn("＋","newNote","icon",'aria-label="'+t("addNote")+'"'))+'<h2 style="text-align:center">'+esc(p.name)+'</h2><div class="list">'+(p.notes.map(n=>'<article class="card"><div class="row spread"><h3 class="wrap">'+esc(n.title||t("untitled"))+'</h3>'+btn("⋯","noteMenu:"+n.id,"icon")+'</div><div class="note-content">'+esc(n.content)+'</div>'+gallery(n,"note:"+n.id,true)+'</article>').join("")||blank())+'</div><div style="margin-top:12px">'+add(t("addNote"),"newNote")+'</div>'}
-function yarnFields(){return [F("name",t("yarnName"),"text",{required:true}),F("brand",t("brand")),F("fiber",t("fiber")),F("gramsPer",t("gramsPer"),"number",{min:.0001}),F("metersPer",t("metersPer"),"number"),F("note",t("note"),"textarea")]}
-function colorFields(){return [F("code",t("color")),F("name",t("colorName")),F("gramsPer",t("gramsPer")+" · "+t("override"),"number",{min:.0001}),F("metersPer",t("metersPer")+" · "+t("override"),"number"),F("note",t("note"),"textarea")]}
-function catName(id){let c=D.categories.find(x=>x.id===id);return c?.builtin?t(id):c?.name||id}
-function toolFields(){return [F("category",t("type"),"select",{options:D.categories.map(c=>[c.id,catName(c.id)])}),F("name",t("toolName"),"text",{required:true}),F("spec",t("spec")),F("length",t("length")),F("brand",t("brand")),F("qty",t("owned"),"number",{step:1,required:true,default:1}),F("price",t("price"),"number"),F("date",t("purchaseDate"),"date"),F("storeUrl",t("storeUrl")),F("note",t("note"),"textarea")]}
-const weight=(y,c)=>c.gramsPer??y.gramsPer??null;
-const meters=(y,c)=>c.metersPer??y.metersPer??null;
-const colorLabel=c=>[c.code,c.name].filter(Boolean).join(" · ")||t("noColor");
-function stockValue(y,c){if(c.stock===null||c.stock===undefined)return null;const w=weight(y,c);return w>0?rounded(c.stock.g+c.stock.b*w):{g:c.stock.g,b:c.stock.b}}
-function stockText(y,c){let v=stockValue(y,c);if(v===null)return t("stockUnknown");if(typeof v==="number")return v===0?t("outStock"):fmt(v)+" g · ≈ "+fmt(v/weight(y,c))+" "+t("balls");let a=[];if(v.b)a.push(fmt(v.b)+" "+t("balls"));if(v.g)a.push(fmt(v.g)+" g");return a.join(" + ")||t("outStock")}
-function stockPositive(y,c){let v=stockValue(y,c);return v===null?null:typeof v==="number"?v>0:v.b>0||v.g>0}
-function adjustStock(y,c,qty,unit,reason,ref="",adjust=false){let stock=c.stock?clone(c.stock):{g:0,b:0};let w=weight(y,c);let delta;if(w>0){let prev=stock.g+stock.b*w;let amount=unit==="b"?qty*w:qty;let result=adjust?amount:prev+amount;if(result<-.00001)throw Error(t("stockError"));delta=rounded(result-prev);stock={g:Math.max(0,rounded(result)),b:0};unit="g"}else{let prev=stock[unit];let result=adjust?qty:prev+qty;if(result<-.00001)throw Error(t("stockError"));delta=rounded(result-prev);stock[unit]=Math.max(0,rounded(result))}c.stock=stock;c.history.unshift({id:uid(),date:new Date().toISOString(),delta,unit,reason,ref});return {delta,unit}}
-function convertDelta(y,c,qty,unit){let w=weight(y,c);return w>0?{qty:unit==="b"?qty*w:qty,unit:"g"}:{qty,unit}}
-const stockQty=(y,c)=>{let v=stockValue(y,c);return v===null?-1:typeof v==="number"?v:0};
-const sortBy=(items,by,fn)=>by==="hand"?items:[...items].sort((a,b)=>fn(a,b));
-function renderStash(){let isY=stashTab==="yarn",query=isY?yarnSearch:toolSearch,sort=isY?yarnSort:toolSort;let controls='<div class="tabs">'+btn(t("yarn"),"stashTab:yarn",isY?"active-tab":"")+btn(t("tools"),"stashTab:tools",!isY?"active-tab":"")+'</div><div class="search-row"><input id="stash-search" placeholder="'+t("search")+'" value="'+esc(query)+'" aria-label="'+t("search")+'"><select id="stash-sort" aria-label="'+t("sort")+'">'+(isY?["hand","byName","byBrand","byStock"]:["hand","bySize","byName","byBrand"]).map(k=>'<option value="'+k+'" '+(sort===k?"selected":"")+'>'+t(k)+'</option>').join("")+'</select></div>';if(isY){let q=query.toLowerCase(), matches=D.yarns.filter(y=>(y.name+" "+y.brand+" "+y.colors.map(c=>colorLabel(c)).join(" ")).toLowerCase().includes(q));matches=sortBy(matches,sort,(a,b)=>sort==="byStock"?b.colors.reduce((n,c)=>n+Math.max(0,stockQty(b,c)),0)-a.colors.reduce((n,c)=>n+Math.max(0,stockQty(a,c)),0):String(sort==="byBrand"?a.brand:a.name).localeCompare(String(sort==="byBrand"?b.brand:b.name)));let hit=c=>stockFilter==="all"||(stockPositive(D.yarns.find(y=>y.colors.includes(c)),c)===(stockFilter==="inStock"));let cards=matches.map(y=>{let colors=y.colors.filter(hit);if(stockFilter!=="all"&&!colors.length)return "";let pic=cover(y)||cover(colors.find(c=>cover(c))||{});return '<div class="card" data-id="'+y.id+'"><div class="row">'+(sort==="hand"&&!q&&stockFilter==="all"?'<span class="grip" data-grip>⋮⋮</span>':"")+'<button class="open row plain grow" style="text-align:left;padding:0" data-action="openYarn:'+y.id+'">'+thumb(pic)+'<span class="grow"><strong class="wrap">'+esc(y.name)+'</strong><br><small>'+esc([y.brand,y.gramsPer?y.gramsPer+" g":"",y.metersPer?y.metersPer+" m":""].filter(Boolean).join(" · "))+'</small><br><small>'+colors.length+' '+(D.settings.lang==="zh"?"色":"colors")+'</small></span>›</button>'+btn(openYarns.has(y.id)?"⌃":"⌄","toggleYarn:"+y.id,"icon")+'</div>'+(openYarns.has(y.id)?'<div class="list" style="margin-top:10px">'+colors.map(c=>'<button class="row" data-action="openColor:'+y.id+":"+c.id+'" style="text-align:left">'+thumb(cover(c))+'<span class="grow wrap">'+esc(colorLabel(c))+'<br><small>'+esc(stockText(y,c))+'</small></span>›</button>').join("")+add(t("addColor"),"newColor:"+y.id)+'</div>':"")+'</div>'}).join("");return heading("wip.","",true)+'<h2>'+t("stash")+'</h2>'+controls+'<div class="tabs" style="grid-template-columns:repeat(3,1fr);margin-top:10px">'+["all","inStock","outStock"].map(x=>btn(t(x),"stockFilter:"+x,stockFilter===x?"active-tab":"")).join("")+'</div><div class="list" '+(sort==="hand"&&!q&&stockFilter==="all"?'data-sort="yarns"':"")+'>'+(cards||blank())+'</div><div style="margin-top:12px">'+add(t("addYarn"),"newYarn")+'</div>'}
-let q=query.toLowerCase(),cards=D.categories.map(c=>{let items=D.tools.filter(x=>x.category===c.id&&[x.name,x.brand,x.spec,x.length,catName(c.id)].join(" ").toLowerCase().includes(q));items=sortBy(items,sort,(a,b)=>String(sort==="bySize"?a.spec:sort==="byBrand"?a.brand:a.name).localeCompare(String(sort==="bySize"?b.spec:sort==="byBrand"?b.brand:b.name),undefined,{numeric:true}));if(!items.length)return "";return section(catName(c.id),'<div class="list" '+(sort==="hand"&&!q?'data-sort="tools:'+c.id+'"':"")+'>'+items.map(x=>'<div class="item" data-id="'+x.id+'">'+(sort==="hand"&&!q?'<span class="grip" data-grip>⋮⋮</span>':"")+'<button class="open" data-action="openTool:'+x.id+'"><span class="grow"><strong>'+esc(x.spec||x.name)+'</strong><br><small>'+esc([x.name,x.brand,x.length].filter(Boolean).join(" · "))+'</small></span><span>× '+fmt(x.qty)+'</span>›</button></div>').join("")+'</div>')}).join("");return heading("wip.","",true)+'<h2>'+t("stash")+'</h2>'+controls+(cards||blank())+'<div class="stack" style="margin-top:14px">'+add(t("addTool"),"newTool")+btn(t("addCategory"),"newCategory","add")+'</div>'}
-function customList(o,group){return section(t("custom"),'<div class="list">'+(o.custom||[]).map(c=>'<div class="item"><span class="grow wrap"><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.value)+'</small></span>'+btn("⋯","customMenu:"+group+":"+c.id,"icon")+'</div>').join("")+add(t("addField"),"customAdd:"+group)+'</div>')}
-function related(kind,id){let ps=D.projects.filter(p=>(kind==="yarn"?p.yarn:p.tools).some(x=>x.sourceId===id));return section(t("related"),'<div class="list">'+(ps.map(p=>'<button class="row" data-action="openProject:'+p.id+'">'+status(p.done)+'<span class="grow wrap" style="text-align:left">'+esc(p.name)+'</span>›</button>').join("")||blank())+'</div>')}
-function renderYarn(){let y=Y();return heading(esc(y.name),btn("⋯","yarnMenu","icon"))+gallery(y,"yarn",true)+fieldsView(yarnFields().filter(f=>f.key!=="name"),y)+section(t("color"),'<div class="list">'+(y.colors.map(c=>'<button class="row" data-action="openColor:'+y.id+":"+c.id+'" style="text-align:left">'+thumb(cover(c))+'<span class="grow wrap">'+esc(colorLabel(c))+'<br><small>'+esc(stockText(y,c))+'</small></span>›</button>').join("")||blank())+'</div><div style="margin-top:10px">'+add(t("addColor"),"newColor:"+y.id)+'</div>')+customList(y,"yarn")}
-function renderColor(){let y=Y(),c=C();return heading(esc(colorLabel(c)),btn("⋯","colorMenu","icon"))+'<small>'+esc(y.name+" · "+(y.brand||""))+'</small>'+gallery(c,"color",true)+fieldsView(colorFields().filter(f=>!["code","name"].includes(f.key)),c)+'<div class="total"><small>'+t("stock")+'</small><strong style="font-size:1.65rem">'+esc(stockText(y,c))+'</strong><small>'+(!weight(y,c)?t("stockUnitUnknown"):"")+'</small></div><div class="pair">'+btn("＋ "+t("stockAdd"),"stock:add")+btn("− "+t("stockRemove"),"stock:remove")+'</div><div style="margin-top:8px">'+btn(t("stockAdjust"),"stock:adjust","add")+'</div>'+section(t("purchaseHistory"),'<div class="list">'+(c.purchases.map(p=>'<div class="card"><div class="row spread"><strong>'+esc(p.store||t("unknown"))+'</strong>'+btn("⋯","purchaseMenu:"+p.id,"icon")+'</div><small>'+esc(p.date||"")+'</small>'+kv(t("purchaseQty"),fmt(p.qty)+" "+(p.unit==="b"?t("balls"):"g"))+kv(t("unitPrice"),p.price===null?"":p.currency+" "+fmt(p.price))+kv(t("purchaseTotal"),p.total===null?"":p.currency+" "+fmt(p.total))+kv(t("note"),p.note)+'</div>').join("")||blank())+'</div><div style="margin-top:10px">'+add(t("addPurchase"),"newPurchase")+'</div>')+section(t("stockHistory"),'<div class="list">'+(c.history.map(h=>'<div class="item"><div class="grow wrap">'+esc(h.reason||t("stockAdjust"))+'<br><small>'+esc(h.date.slice(0,10))+'</small></div><strong class="nowrap">'+(h.delta>0?"+":"")+fmt(h.delta)+" "+(h.unit==="b"?t("balls"):"g")+'</strong></div>').join("")||blank())+'</div>')+customList(c,"color")+related("yarn",c.id)}
-function renderTool(){let x=T();return heading(esc(x.name),btn("⋯","toolMenu","icon"))+gallery(x,"tool",true)+fieldsView(toolFields().filter(f=>f.key!=="name"),x)+customList(x,"tool")+related("tool",x.id)}
-function renderSettings(){return heading("wip.","",true)+'<h2 style="text-align:center">'+t("settings")+'</h2><div class="card stack"><label><span class="label">'+t("language")+'</span><select id="lang"><option value="zh" '+(D.settings.lang==="zh"?"selected":"")+'>繁體中文</option><option value="en" '+(D.settings.lang==="en"?"selected":"")+'>English</option></select></label><div class="row spread"><label for="bg">'+t("bg")+'</label><input id="bg" type="color" value="'+esc(D.settings.bg)+'"></div><div class="row spread"><label for="fg">'+t("fg")+'</label><input id="fg" type="color" value="'+esc(D.settings.fg)+'"></div>'+btn(t("resetColors"),"resetColors")+'</div>'+section(t("data"),'<div class="stack">'+btn("⇩ "+t("export"),"export")+btn("⇧ "+t("import"),"import")+btn(t("clear"),"clear","danger")+'<small style="text-align:center">'+t("lastBackup")+": "+esc(D.settings.lastBackup||t("lastBackupUnknown"))+'</small></div>')+'<footer class="footer">wip. · '+t("version")+' 1.0<br>Designed by LynnL2001</footer>'}
-function gallery(obj,where,upload){let photos=obj.photos||[];return '<div style="margin:12px 0">'+(photos.length?'<div class="gallery">'+photos.map((id,i)=>'<div class="photo"><img data-img="'+id+'" data-action="viewPhoto:'+id+'" alt="'+t("photos")+'"><div class="controls">'+btn(cover(obj)===id?"★":"☆","coverPhoto:"+where+":"+id,"",'title="'+t("cover")+'"')+btn("‹","movePhoto:"+where+":"+id+":-1","",i===0?"disabled":"")+btn("›","movePhoto:"+where+":"+id+":1","",i===photos.length-1?"disabled":"")+btn("×","deletePhoto:"+where+":"+id,"danger",'aria-label="'+t("delete")+'"')+'</div></div>').join("")+'</div>':"")+(upload?add(t("addPhoto"),"addPhoto:"+where):"")+'</div>'}
-function imageOwner(parts){let name=parts.shift();return name==="project"?P():name==="yarn"?Y():name==="color"?C():name==="tool"?T():name==="note"?P()?.notes.find(n=>n.id===parts.shift()):null}
-function openDB(){if(!dbPromise)dbPromise=new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore("images");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbPromise}
-async function dbOp(mode,fn){const db=await openDB();return new Promise((res,rej)=>{let tx=db.transaction("images",mode),s=tx.objectStore("images"),r=fn(s);tx.oncomplete=()=>res(r?.result);tx.onabort=tx.onerror=()=>rej(tx.error||Error("IndexedDB"))})}
-const imageGet=id=>dbOp("readonly",s=>s.get(id)), imagePut=(id,blob)=>dbOp("readwrite",s=>s.put(blob,id)), imageDelete=id=>dbOp("readwrite",s=>s.delete(id));
-function imageRefs(data=D){let ids=new Set();function walk(o){if(!o||typeof o!=="object")return;if(Array.isArray(o.photos))o.photos.forEach(id=>ids.add(id));Object.values(o).forEach(walk)}walk(data);return ids}
-async function cleanupImages(){let refs=imageRefs();try{let keys=await dbOp("readonly",s=>s.getAllKeys());await Promise.all(keys.filter(id=>!refs.has(id)).map(imageDelete))}catch(e){toast(t("photoFailed"))}}
-async function hydrateImages(){objectUrls.forEach(URL.revokeObjectURL);objectUrls=[];for(let el of document.querySelectorAll("[data-img]")){try{let b=await imageGet(el.dataset.img);if(b&&el.isConnected){let u=URL.createObjectURL(b);objectUrls.push(u);el.src=u}}catch(e){/* app remains usable */}}}
-async function compress(file,max){let img=new Image(),u=URL.createObjectURL(file);try{await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=u});const scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));let ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error()),"image/jpeg",max===2400?.93:.87))}finally{URL.revokeObjectURL(u)}}
-async function addPhotos(o){let p=modalOpen('<h2>'+t("addPhoto")+'</h2><form id="photoform" class="fields"><label>'+t("photoQuality")+'<select name="quality"><option value="1600">'+t("standard")+'</option><option value="2400">'+t("highQuality")+'</option></select></label><label>'+t("selectPhoto")+'<input type="file" name="files" accept="image/*" multiple required></label><div class="actions"><button type="button" data-modal="cancel">'+t("cancel")+'</button><button class="primary">'+t("save")+'</button></div></form>');$("#photoform").onsubmit=e=>{e.preventDefault();let f=e.currentTarget;modalClose({quality:Number(f.elements.quality.value),files:[...f.elements.files.files]})};let v=await p;if(!v)return;let ids=[];try{for(let f of v.files){let b=await compress(f,v.quality),id=uid();await imagePut(id,b);ids.push(id)}if(!change(()=>{o.photos=[...(o.photos||[]),...ids];o.cover=o.cover||o.photos[0]}))throw Error()}catch(e){for(let id of ids)await imageDelete(id).catch(()=>{});toast(t("photoFailed"))}}
-async function showPhoto(id){let b=await imageGet(id);if(!b)return toast(t("photoFailed"));let u=URL.createObjectURL(b);await modalOpen('<img class="viewer" src="'+u+'" alt="'+t("photos")+'"><div class="actions"><button data-modal="cancel">'+t("close")+'</button></div>');URL.revokeObjectURL(u)}
-function makeProject(name){let s={id:uid(),name:t("initialSegment"),rows:0,target:null,done:false};return {id:uid(),name,done:false,info:{start:today()},segments:[s],active:s.id,targetMode:"none",target:null,tools:[],yarn:[],costs:[],custom:[],notes:[],photos:[],cover:null}}
-function makeYarn(v){return {id:uid(),...v,colors:[],photos:[],custom:[],cover:null}}
-function makeColor(v){return {id:uid(),...v,stock:null,history:[],purchases:[],photos:[],custom:[],cover:null}}
-function findColor(id){for(let y of D.yarns){let c=y.colors.find(c=>c.id===id);if(c)return {y,c}}return null}
-const purchaseFields=()=>[F("date",t("purchaseDate"),"date",{default:today()}),F("store",t("store")),F("unit",t("unit"),"select",{options:[["b",t("balls")],["g",t("gram")]]}),F("qty",t("purchaseQty"),"number",{required:true,min:.0001}),F("price",t("unitPrice"),"number"),F("currency",t("currency"),"select",{options:["TWD","JPY","USD","EUR","GBP","KRW","CNY","HKD","AUD","CAD","SGD","THB","CHF","NZD"].map(c=>[c,c])}),F("auto",t("autoTotal"),"checkbox",{default:true}),F("total",t("purchaseTotal"),"number"),F("note",t("note"),"textarea"),F("sync",t("syncStock"),"checkbox",{default:true})];
-function purchaseCalculated(v,y,c){return v.price===null||v.price===""||v.qty===null||v.qty===""?null:v.unit==="b"?rounded(Number(v.qty)*Number(v.price)):weight(y,c)?rounded(Number(v.qty)/weight(y,c)*Number(v.price)):null}
-async function purchaseForm(existing){let y=Y(),c=C();let fields=purchaseFields();if(existing)fields[fields.length-1].label=t("purchaseEditStock");let v=await form(existing?t("edit"):t("addPurchase"),fields,existing?{...existing,sync:!!existing.added}:{date:today(),unit:"b",currency:"TWD",auto:true,sync:true},{setup:f=>{let calc=()=>{let e=f.elements;if(e.auto.checked){let val=purchaseCalculated({unit:e.unit.value,qty:e.qty.value,price:e.price.value},y,c);e.total.value=val??"";e.total.readOnly=val!==null}else e.total.readOnly=false};["auto","unit","qty","price"].forEach(k=>f.elements[k].addEventListener("input",calc));calc()},validate:v=>v.qty<=0?t("invalid"):null});if(!v)return;let result=v.auto?purchaseCalculated(v,y,c):null;if(result!==null)v.total=result;let ok=change(()=>{let added=existing?.added||null;const id=existing?.id||uid();if(v.sync){if(added){let old=convertDelta(y,c,added.qty,added.unit),next=convertDelta(y,c,v.qty,v.unit);if(old.unit===next.unit){let delta=rounded(next.qty-old.qty);if(delta)adjustStock(y,c,delta,next.unit,t("edit")+" "+t("purchaseHistory"),id)}else{adjustStock(y,c,-old.qty,old.unit,t("edit")+" "+t("purchaseHistory"),id);adjustStock(y,c,next.qty,next.unit,t("edit")+" "+t("purchaseHistory"),id)}}else adjustStock(y,c,v.qty,v.unit,t("purchaseHistory"),id);let conv=convertDelta(y,c,v.qty,v.unit);added=conv}else if(existing?.added)added=existing.added;let record={...v,id,added};if(existing)Object.assign(existing,record);else c.purchases.unshift(record)});if(!ok)return}
-async function stockForm(op){let y=Y(),c=C();let v=await form(t(op==="add"?"stockAdd":op==="remove"?"stockRemove":"stockAdjust"),[F("unit",t("unit"),"select",{options:[["b",t("balls")],["g",t("gram")]]}),F("qty",t("quantity"),"number",{required:true,min:op==="adjust"?0:.0001}),F("reason",t("reason"),"textarea")],{unit:weight(y,c)?"g":"b"},{intro:stockText(y,c)});if(v)change(()=>adjustStock(y,c,op==="remove"?-v.qty:v.qty,v.unit,v.reason||t(op==="add"?"stockAdd":op==="remove"?"stockRemove":"stockAdjust"),"",op==="adjust"))}
-function usageAmount(u,y,c){let w=weight(y,c);if(u.weightUsed!==null&&u.weightUsed!==undefined&&u.weightUsed!=="")return {qty:u.weightUsed,unit:"g"};if(u.ballsUsed!==null&&u.ballsUsed!==undefined&&u.ballsUsed!=="")return w?{qty:u.ballsUsed*w,unit:"g"}:{qty:u.ballsUsed,unit:"b"};return null}
-function getDeduct(p,u,y,c){let old=D.deductions[p.id+":"+u.id];let usage=usageAmount(u,y,c);if(!usage)return null;let a=convertDelta(y,c,usage.qty,usage.unit),b=old?convertDelta(y,c,old.qty,old.unit):{qty:0,unit:a.unit};if(old&&old.sourceId!==c.id||a.unit!==b.unit)return null;return {qty:rounded(a.qty-b.qty),unit:a.unit,usage:a,old:b}}
-async function completeProject(mark=true){let p=P();let rows=p.yarn.flatMap(u=>{let f=findColor(u.sourceId);if(!f)return [];let d=getDeduct(p,u,f.y,f.c);return d&&d.qty!==0?[{u,...f,d}]:[]});let choices=rows.map((r,i)=>'<label class="check card"><input type="checkbox" name="d'+i+'" checked><span class="grow wrap">'+esc(r.u.name+" · "+(r.u.color||""))+'<br><small>'+t("used")+' '+fmt(r.d.usage.qty)+' '+(r.d.unit==="b"?t("balls"):"g")+' · '+t("previous")+' '+fmt(r.d.old.qty)+'<br>'+t("difference")+' '+fmt(r.d.qty)+' '+(r.d.unit==="b"?t("balls"):"g")+'<br>'+t("stock")+': '+esc(stockText(r.y,r.c))+'</small></span></label>').join("");let result=await form(mark?t("done"):t("reviewStock"),mark?[F("end",t("end"),"date",{required:true,default:today()})]:[],{end:p.info.end||today()},{intro:rows.length?t("deductInfo"):mark?t("completeWarning"):t("noStockChange"),extra:choices,setup:f=>{f.addEventListener("submit",()=>{f._deduct=rows.map((_,i)=>f.elements["d"+i].checked)},{capture:true})},validate:v=>{let f=$("#editor");v.selected=rows.map((_,i)=>f.elements["d"+i].checked);return null}});if(!result)return;change(()=>{rows.forEach((r,i)=>{if(!result.selected[i])return;adjustStock(r.y,r.c,-r.d.qty,r.d.unit,p.name,p.id);D.deductions[p.id+":"+r.u.id]={sourceId:r.c.id,qty:r.d.usage.qty,unit:r.d.unit}});if(mark){p.done=true;p.info.end=result.end}})}
-async function addProjectRecord(group){let p=P(),fields=group==="tools"?projectToolFields():group==="yarn"?projectYarnFields():group==="costs"?costFields():customFields(),v={},sourceId=null,snapshot=null;if(group==="tools"||group==="yarn"){let mode=await choose(t(group==="tools"?"addTool":"addYarn"),[{label:t("manual"),id:"manual"},{label:t("fromStash"),id:"stash"}]);if(!mode)return;if(mode.id==="stash"){if(group==="tools"){let x=await choose(t("selectTool"),D.tools.map(o=>({label:o.name,sub:[o.spec,o.brand,o.length].filter(Boolean).join(" · "),o})));if(!x)return;let o=x.o;v={name:o.name,spec:o.spec,brand:o.brand};sourceId=o.id;snapshot={category:o.category,length:o.length}}else{let x=await choose(t("selectYarn"),D.yarns.flatMap(y=>y.colors.map(c=>({label:y.name+" · "+colorLabel(c),sub:stockText(y,c),y,c}))));if(!x)return;let {y,c}=x;v={name:y.name,brand:y.brand,color:colorLabel(c),gramsPer:weight(y,c),metersPer:meters(y,c)};sourceId=c.id;snapshot={yarnId:y.id,fiber:y.fiber}}}}let input=await form(t(({tools:"addTool",yarn:"addYarn",costs:"addCost",custom:"addField"})[group]),fields,v);if(input)change(()=>p[group].push({id:uid(),...input,...(sourceId?{sourceId,snapshot}:{})}))}
-async function costFromPurchase(){let p=P(),items=p.yarn.flatMap(u=>{let f=findColor(u.sourceId);return f?f.c.purchases.map(r=>({label:u.name+" · "+colorLabel(f.c),sub:[r.store,r.date,r.currency+" "+(r.price!==null?fmt(r.price)+"/"+t("balls"):fmt(r.total||0))].filter(Boolean).join(" · "),u,r})):[]});let pick=await choose(t("selectPurchase"),items,t("costNote"));if(!pick)return;let {u,r}=pick;let cost=r.currency==="TWD"?(r.price!==null&&r.price!==undefined?r.price:r.total):null;let val=await form(t("addCost"),costFields(),{name:u.name,amount:cost,note:[r.store,r.date,r.currency+(r.price!==null?" "+r.price+"/"+t("balls"):" "+r.total)].filter(Boolean).join(" · ")},{intro:t("costNote")});if(val)change(()=>p.costs.push({id:uid(),...val,purchaseSource:r.id}))}
-async function editRecord(group,id){let p=P(),o=p[group].find(x=>x.id===id);if(!o)return;let op=await choose(t("more"),[{label:t("edit"),id:"edit"},{label:t("delete"),id:"delete"}]);if(!op)return;if(op.id==="edit"){let f=group==="tools"?projectToolFields():group==="yarn"?projectYarnFields():group==="costs"?costFields():customFields();let v=await form(t("edit"),f,o);if(v)change(()=>Object.assign(o,v))}else if(await ask(t("delete"),group==="yarn"&&D.deductions[p.id+":"+id]?t("deleteUsage"):t("confirmDelete"))){change(()=>p[group]=p[group].filter(x=>x.id!==id))}}
-async function noteForm(n){let p=P(),v=await form(n?t("edit"):t("addNote"),[F("title",t("title")),F("content",t("content"),"textarea")],n||{});if(v){if(n)change(()=>Object.assign(n,v));else change(()=>p.notes.push({id:uid(),...v,photos:[],cover:null}))}}
-async function editCustom(group,id){let o=group==="yarn"?Y():group==="color"?C():T();let item=o.custom?.find(x=>x.id===id);if(item){let a=await choose(t("more"),[{label:t("edit"),id:"e"},{label:t("delete"),id:"d"}]);if(!a)return;if(a.id==="d"){if(await ask(t("delete"),t("confirmDelete")))change(()=>o.custom=o.custom.filter(x=>x.id!==id));return}}let v=await form(t("custom"),customFields(),item||{});if(v)change(()=>{if(item)Object.assign(item,v);else (o.custom??=[]).push({id:uid(),...v})})}
-async function projectMenu(){let p=P(),op=await choose(t("more"),[{label:t("edit")+" "+t("projectName"),id:"name"},{label:t("overallTarget"),id:"target"},{label:p.done?t("undoDone"):t("done"),id:"done"},{label:t("reviewStock"),id:"stock"},{label:t("delete"),id:"delete"}]);if(!op)return;if(op.id==="name")return act("renameProject");if(op.id==="target")return act("overallTarget");if(op.id==="done")return act(p.done?"reopenProject":"completeProject");if(op.id==="stock")return completeProject(false);if(await ask(t("delete"),t("confirmDelete"))){if(change(()=>D.projects=D.projects.filter(x=>x.id!==p.id),false)){await cleanupImages();back()}}}
-async function segmentMenu(id){let p=P(),s=p.segments.find(x=>x.id===id);let op=await choose(t("more"),[{label:t("edit"),id:"e"},{label:t(s.done?"undoDone":"done"),id:"done"},{label:t("reset"),id:"reset"},...(p.segments.length>1?[{label:t("delete"),id:"del"}]:[])]);if(!op)return;if(op.id==="e")return act("editSegment:"+id);if(op.id==="done")return act("toggleSegment:"+id);if(op.id==="reset"&&await ask(t("reset"),t("confirmReset")))change(()=>{s.rows=0;s.done=false});if(op.id==="del"&&await ask(t("delete"),t("confirmDelete")))change(()=>{p.segments=p.segments.filter(x=>x.id!==id);if(p.active===id)p.active=p.segments[0].id})}
-async function materialMenu(kind){let o=kind==="yarn"?Y():kind==="color"?C():T();let op=await choose(t("more"),[{label:t("edit"),id:"e"},{label:t("delete"),id:"d"}]);if(!op)return;if(op.id==="e"){let v=await form(t("edit"),kind==="yarn"?yarnFields():kind==="color"?colorFields():toolFields(),o);if(v)change(()=>{if(kind==="yarn"){for(let c of o.colors){let w=weight(o,c);if(w&&c.stock?.b){c.stock.g=rounded(c.stock.g+c.stock.b*w);c.stock.b=0}}}else if(kind==="color"){let w=weight(Y(),o);if(w&&o.stock?.b){o.stock.g=rounded(o.stock.g+o.stock.b*w);o.stock.b=0}}Object.assign(o,v)})}else if(await ask(t("delete"),t(kind==="yarn"?"deleteAllYarn":"confirmDelete"))){let ok=change(()=>{if(kind==="yarn")D.yarns=D.yarns.filter(x=>x.id!==o.id);else if(kind==="color")Y().colors=Y().colors.filter(x=>x.id!==o.id);else D.tools=D.tools.filter(x=>x.id!==o.id)},false);if(ok){await cleanupImages();back()}}}
-let wakeWarned=false;
-async function syncWake(){let want=route.page==="project"&&!P()?.done&&D.settings.awake&&document.visibilityState==="visible";if(!want){if(lock){let l=lock;lock=null;await l.release().catch(()=>{})}return}if(lock)return;if(!navigator.wakeLock){if(!wakeWarned){wakeWarned=true;toast(t("awakeUnsupported"))}return}try{let l=await navigator.wakeLock.request("screen");if(route.page!=="project"||!D.settings.awake){await l.release();return}lock=l;l.addEventListener("release",()=>{if(lock===l)lock=null})}catch(e){if(!wakeWarned){wakeWarned=true;toast(t("awakeUnsupported"))}}}
-document.addEventListener("visibilitychange",syncWake);
-function reorderList(type,ids){change(()=>{let list,filter;if(type==="projectOpen"||type==="projectDone"){list=D.projects;filter=x=>x.done===(type==="projectDone")}else if(type==="segments"){list=P().segments;filter=()=>true}else if(type==="yarns"){list=D.yarns;filter=()=>true}else if(type.startsWith("tools:")){list=D.tools;filter=x=>x.category===type.split(":")[1]}else return;let sorted=ids.map(id=>list.find(x=>x.id===id));let i=0;let next=list.map(x=>filter(x)?sorted[i++]||x:x);list.splice(0,list.length,...next)})}
-function wireDrag(){document.querySelectorAll("[data-sort]").forEach(list=>{list.querySelectorAll(":scope > [data-id] > [data-grip], :scope > [data-id] > .row > [data-grip]").forEach(g=>{g.tabIndex=0;g.setAttribute("role","button");g.setAttribute("aria-label",t("sort"));g.onkeydown=e=>{if(!["ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();let item=g.closest("[data-id]"),a=[...list.children].filter(x=>x.dataset.id),i=a.indexOf(item),j=i+(e.key==="ArrowUp"?-1:1);if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];reorderList(list.dataset.sort,a.map(x=>x.dataset.id))}};g.onpointerdown=e=>{if(e.button!==0)return;let item=g.closest("[data-id]"),start=e.clientY,moved=false;g.setPointerCapture(e.pointerId);g.onpointermove=ev=>{if(Math.abs(ev.clientY-start)>6)moved=true;if(!moved)return;item.classList.add("dragging");let other=[...list.children].find(x=>x!==item&&x.dataset.id&&ev.clientY>=x.getBoundingClientRect().top&&ev.clientY<=x.getBoundingClientRect().bottom);if(other){let r=other.getBoundingClientRect();list.insertBefore(item,ev.clientY<r.top+r.height/2?other:other.nextElementSibling)}if(ev.clientY>innerHeight-70)window.scrollBy(0,8);if(ev.clientY<70)window.scrollBy(0,-8)};let end=()=>{g.onpointermove=null;g.onpointerup=null;g.onpointercancel=null;item.classList.remove("dragging");if(moved)reorderList(list.dataset.sort,[...list.children].filter(x=>x.dataset.id).map(x=>x.dataset.id))};g.onpointerup=end;g.onpointercancel=end}})})}
-async function act(action){let [a,...args]=action.split(":"),p=P(),id=args[0];switch(a){
-case"root":root(id);break;case"back":back();break;case"toggleCompleted":showCompleted=!showCompleted;render();break;
-case"newProject":{let v=await form(t("addProject"),[F("name",t("projectName"),"text",{required:true})]);if(v){let p=makeProject(v.name);if(change(()=>D.projects.push(p),false))detail("project",{pid:p.id})}break}
-case"openProject":detail("project",{pid:id});break;
-case"renameProject":{let v=await form(t("edit"),[F("name",t("projectName"),"text",{required:true})],p);if(v)change(()=>p.name=v.name);break}
-case"projectMenu":await projectMenu();break;case"projectInfo":openSections=new Set(["general"]);detail("info",{pid:p.id});break;case"projectNotes":detail("notes",{pid:p.id});break;
-case"count":{let s=p.segments.find(s=>s.id===p.active)||p.segments[0];if(!p.done)change(()=>s.rows=Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,s.rows+Number(id))));break}
-case"newSegment":{let s={id:uid(),name:t("segment")+" "+(p.segments.length+1),rows:0,target:null,done:false};change(()=>{p.segments.push(s);p.active=s.id});break}
-case"selectSegment":change(()=>p.active=id);break;case"toggleSegment":change(()=>{let s=p.segments.find(s=>s.id===id);s.done=!s.done});break;case"editSegment":{let s=p.segments.find(s=>s.id===id),v=await segmentEdit(p,s);if(v)change(()=>Object.assign(s,v));break}
-case"segmentMenu":await segmentMenu(id);break;case"overallTarget":{let v=await form(t("overallTarget"),[F("targetMode",t("overallTarget"),"select",{options:[["none",t("noTarget")],["manual",t("manualTarget")],["auto",t("autoTarget")]]}),F("target",t("target"),"number",{min:1,step:1})],p,{validate:v=>v.targetMode==="manual"&&!v.target?t("invalid"):null});if(v)change(()=>Object.assign(p,v));break}
-case"wakeToggle":change(()=>D.settings.awake=!D.settings.awake);break;case"completeProject":await completeProject();break;case"reopenProject":if(await ask(t("undoDone"),t("clearDate")))change(()=>{p.done=false;p.info.end=""});break;case"toggleCounts":countsOpen=!countsOpen;render();break;
-case"editInfo":{let v=await form(t("general"),baseFields(),p.info);if(v)change(()=>{if(!p.done)v.end="";else if(!v.end)v.end=p.info.end||today();p.info=v});break}
-case"newRecord":await addProjectRecord(id);break;case"recordMenu":await editRecord(id,args[1]);break;case"costFromPurchase":await costFromPurchase();break;
-case"newNote":await noteForm();break;case"noteMenu":{let n=p.notes.find(x=>x.id===id),v=await choose(t("more"),[{label:t("edit"),id:"e"},{label:t("delete"),id:"d"}]);if(v?.id==="e")await noteForm(n);if(v?.id==="d"&&await ask(t("delete"),t("confirmDelete"))){if(change(()=>p.notes=p.notes.filter(x=>x.id!==id)))await cleanupImages()}break}
-case"stashTab":stashTab=id;render();break;case"stockFilter":stockFilter=id;render();break;case"toggleYarn":openYarns.has(id)?openYarns.delete(id):openYarns.add(id);render();break;
-case"newYarn":{let v=await form(t("addYarn"),yarnFields());if(v){let y=makeYarn(v);if(change(()=>D.yarns.push(y),false))detail("yarn",{yid:y.id})}break}
-case"openYarn":detail("yarn",{yid:id});break;case"newColor":{let y=D.yarns.find(x=>x.id===id),v=await form(t("addColor"),colorFields(),{},{validate:v=>y.colors.some(c=>c.code===v.code&&c.name===v.name)?t("duplicate"):null});if(v){let c=makeColor(v);if(change(()=>y.colors.push(c),false))detail("color",{yid:y.id,cid:c.id})}break}
-case"openColor":detail("color",{yid:id,cid:args[1]});break;case"yarnMenu":await materialMenu("yarn");break;case"colorMenu":await materialMenu("color");break;case"toolMenu":await materialMenu("tool");break;
-case"newTool":{let v=await form(t("addTool"),toolFields(),{category:"hook",qty:1});if(v){let x={id:uid(),...v,photos:[],custom:[],cover:null};if(change(()=>D.tools.push(x),false))detail("tool",{tid:x.id})}break}
-case"openTool":detail("tool",{tid:id});break;case"newCategory":{let v=await form(t("addCategory"),[F("name",t("name"),"text",{required:true})],{},{validate:v=>D.categories.some(c=>catName(c.id)===v.name)?t("duplicate"):null});if(v)change(()=>D.categories.push({id:uid(),name:v.name}));break}
-case"customAdd":await editCustom(id);break;case"customMenu":await editCustom(id,args[1]);break;
-case"stock":await stockForm(id);break;case"newPurchase":await purchaseForm();break;case"purchaseMenu":{let c=C(),y=Y(),r=c.purchases.find(x=>x.id===id),op=await choose(t("more"),[{label:t("edit"),id:"e"},{label:t("delete"),id:"d"}]);if(op?.id==="e")await purchaseForm(r);if(op?.id==="d"&&await ask(t("delete"),t("confirmDelete"))){let reverse=r.added&&await ask(t("stock"),t("deletePurchaseStock"));change(()=>{if(reverse)adjustStock(y,c,-r.added.qty,r.added.unit,t("delete")+" "+t("purchaseHistory"),r.id);c.purchases=c.purchases.filter(x=>x.id!==id)})}break}
-case"addPhoto":{let o=imageOwner(args);if(o)await addPhotos(o);break}
-case"viewPhoto":await showPhoto(id);break;
-case"coverPhoto":{let o=imageOwner(args),pic=args[0];if(o)change(()=>o.cover=pic);break}
-case"movePhoto":{let o=imageOwner(args),pic=args[0],dir=Number(args[1]);if(o)change(()=>{let i=o.photos.indexOf(pic),j=i+dir;if(j>=0&&j<o.photos.length)[o.photos[i],o.photos[j]]=[o.photos[j],o.photos[i]]});break}
-case"deletePhoto":{let o=imageOwner(args),pic=args[0];if(o&&await ask(t("delete"),t("confirmDelete"))){if(change(()=>{o.photos=o.photos.filter(x=>x!==pic);if(o.cover===pic)o.cover=o.photos[0]||null}))await cleanupImages()}break}
-case"resetColors":change(()=>{D.settings.bg="#F5F0E7";D.settings.fg="#655044"});break;
-case"export":await exportBackup();break;case"import":$("#backup-file").click();break;
-case"clear":if(await ask(t("clear"),t("confirmClear1"))&&await ask(t("clear"),t("confirmClear2"))){if(change(()=>D=fresh()))await cleanupImages()}break;
-}}
-document.addEventListener("click",async e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled){try{await act(b.dataset.action)}catch(err){console.error(err);toast(t("failed"))}}});
-document.addEventListener("change",e=>{let el=e.target;if(el.id==="lang")change(()=>D.settings.lang=el.value);if(el.id==="bg"||el.id==="fg")change(()=>D.settings[el.id]=el.value);if(el.id==="stash-sort"){if(stashTab==="yarn")yarnSort=el.value;else toolSort=el.value;render()}});
-document.addEventListener("input",e=>{let el=e.target;if(el.id==="stash-search"){if(stashTab==="yarn")yarnSearch=el.value;else toolSearch=el.value;let a=el.selectionStart;render();let n=$("#stash-search");n?.focus();n?.setSelectionRange(a,a)}});
-document.addEventListener("toggle",e=>{let k=e.target.dataset?.section;if(k){if(e.target.open)openSections.add(k);else openSections.delete(k)}},true);
+
+// ============================================================
+// 01｜全域設定與儲存鍵值
+// ============================================================
+const KEY = "wip.data.v1", DB = "wip.images.v1", SCHEMA = 1, $ = s => document.querySelector(s);
+
+// ============================================================
+// 02｜中英文介面文字（新增語言時可從這裡開始）
+// ============================================================
+const dict = {
+  projects: ["作品", "Projects"],
+  stash: ["材料庫", "Stash"],
+  settings: ["設定", "Settings"],
+  inProgress: ["編織中", "In Progress"],
+  completed: ["已完成", "Completed"],
+  addProject: ["新增作品", "Add Project"],
+  name: ["名稱", "Name"],
+  projectName: ["作品名稱", "Project name"],
+  save: ["儲存", "Save"],
+  cancel: ["取消", "Cancel"],
+  delete: ["刪除", "Delete"],
+  edit: ["編輯", "Edit"],
+  back: ["返回", "Back"],
+  confirm: ["確認", "Confirm"],
+  rows: ["行", "rows"],
+  totalRows: ["總行數", "Total Rows"],
+  target: ["目標行數", "Target rows"],
+  segment: ["分段", "Segment"],
+  segments: ["分段紀錄", "Segments"],
+  addSegment: ["新增分段", "Add Segment"],
+  currentRows: ["目前行數", "Current rows"],
+  reset: ["重置分段", "Reset segment"],
+  done: ["標記完成", "Mark complete"],
+  undoDone: ["取消完成", "Mark in progress"],
+  noTarget: ["不設定目標", "No target"],
+  manualTarget: ["手動設定整體目標", "Manual target"],
+  autoTarget: ["自動加總分段目標", "Sum segment targets"],
+  overallTarget: ["整體目標", "Overall target"],
+  info: ["作品資訊", "Project Info"],
+  notes: ["備註", "Notes"],
+  note: ["備註", "Note"],
+  addNote: ["新增備註", "Add Note"],
+  title: ["標題", "Title"],
+  content: ["內容", "Content"],
+  general: ["基本資訊", "General"],
+  kind: ["作品類型", "Project type"],
+  method: ["編織方式", "Technique"],
+  knit: ["棒針", "Knitting"],
+  crochet: ["鉤針", "Crochet"],
+  mixed: ["混合編織", "Mixed"],
+  other: ["其他", "Other"],
+  start: ["開始日期", "Start date"],
+  end: ["完成日期", "Completion date"],
+  pattern: ["織圖名稱", "Pattern name"],
+  source: ["織圖來源／網址", "Pattern source / URL"],
+  size: ["實際完成尺寸", "Finished dimensions"],
+  tools: ["工具", "Tools"],
+  yarn: ["線材", "Yarn"],
+  cost: ["材料費用", "Material costs"],
+  custom: ["自訂資訊", "Custom fields"],
+  addField: ["新增欄位", "Add Field"],
+  field: ["欄位名稱", "Field name"],
+  value: ["內容", "Value"],
+  addTool: ["新增工具", "Add Tool"],
+  addYarn: ["新增線材", "Add Yarn"],
+  toolName: ["工具名稱", "Tool name"],
+  yarnName: ["線材名稱", "Yarn name"],
+  spec: ["規格／針號", "Size"],
+  brand: ["品牌", "Brand"],
+  color: ["色號", "Color code"],
+  colorName: ["色號名稱", "Color name"],
+  addColor: ["新增色號", "Add Color"],
+  fiber: ["材質", "Fiber"],
+  gramsPer: ["每球重量 (g)", "Grams per ball"],
+  metersPer: ["每球長度 (m)", "Meters per ball"],
+  ballsUsed: ["使用球數", "Balls used"],
+  weightUsed: ["實際使用重量 (g)", "Actual weight used (g)"],
+  purpose: ["用途／備註", "Use / notes"],
+  amount: ["金額", "Amount"],
+  addCost: ["新增費用", "Add Cost"],
+  totalCost: ["總材料費用", "Total material cost"],
+  manual: ["手動新增", "Add manually"],
+  fromStash: ["從材料庫選取", "Select from Stash"],
+  fromPurchase: ["帶入購買價格", "Use purchase price"],
+  noItems: ["尚無紀錄", "No records yet"],
+  photos: ["照片", "Photos"],
+  addPhoto: ["新增照片", "Add Photos"],
+  cover: ["封面", "Cover"],
+  highQuality: ["高畫質（2400 px）", "High quality (2400 px)"],
+  photoQuality: ["圖片畫質", "Image quality"],
+  standard: ["標準（1600 px）", "Standard (1600 px)"],
+  viewCounts: ["計數紀錄", "Counting history"],
+  awake: ["螢幕常亮", "Keep screen awake"],
+  awakeUnsupported: ["此裝置或瀏覽器不支援螢幕常亮，仍可正常計數。", "Screen wake lock is unavailable here; counting still works."],
+  language: ["語言", "Language"],
+  bg: ["背景色", "Background color"],
+  fg: ["文字與重點色", "Text & accent color"],
+  resetColors: ["恢復預設配色", "Reset Colors"],
+  data: ["資料管理", "Data Management"],
+  export: ["匯出備份", "Export Backup"],
+  import: ["匯入備份", "Import Backup"],
+  clear: ["清除所有資料", "Clear All Data"],
+  lastBackup: ["上次備份", "Last backup"],
+  search: ["搜尋", "Search"],
+  sort: ["排序", "Sort"],
+  hand: ["手動", "Manual"],
+  byName: ["名稱", "Name"],
+  byBrand: ["品牌", "Brand"],
+  byStock: ["庫存", "Stock"],
+  bySize: ["針號", "Size"],
+  all: ["全部", "All"],
+  inStock: ["有庫存", "In stock"],
+  outStock: ["已用完", "Used up"],
+  stockUnknown: ["未記錄庫存", "Stock not recorded"],
+  stock: ["目前庫存", "Current stock"],
+  equivalent: ["等效球數", "Equivalent balls"],
+  balls: ["球", "balls"],
+  gram: ["重量 (g)", "Weight (g)"],
+  quantity: ["數量", "Quantity"],
+  unit: ["單位", "Unit"],
+  stockAdd: ["增加庫存", "Add Stock"],
+  stockRemove: ["減少庫存", "Remove Stock"],
+  stockAdjust: ["校正庫存", "Adjust Stock"],
+  reason: ["原因／備註", "Reason / notes"],
+  stockHistory: ["庫存異動紀錄", "Stock History"],
+  purchaseHistory: ["購買紀錄", "Purchase History"],
+  addPurchase: ["新增購買紀錄", "Add Purchase"],
+  purchaseDate: ["購買日期", "Purchase date"],
+  purchaseQty: ["購買數量", "Purchase quantity"],
+  unitPrice: ["每球價格", "Price per ball"],
+  purchaseTotal: ["購買總額", "Purchase total"],
+  currency: ["幣別", "Currency"],
+  store: ["店家名稱", "Store"],
+  autoTotal: ["自動計算總額", "Calculate total automatically"],
+  syncStock: ["同步增加庫存", "Add to stock"],
+  related: ["相關作品", "Related Projects"],
+  type: ["工具類型", "Tool type"],
+  length: ["長度", "Length"],
+  owned: ["持有數量", "Quantity owned"],
+  price: ["購買價格", "Purchase price"],
+  storeUrl: ["購買處／網址", "Store / URL"],
+  addCategory: ["新增分類", "Add Category"],
+  manageCategories: ["管理分類", "Manage Categories"],
+  editCategory: ["編輯分類", "Edit Category"],
+  deleteCategory: ["刪除分類", "Delete Category"],
+  builtinCategory: ["預設分類", "Built-in"],
+  categoryHint: ["拖曳左側把手調整順序；點選自訂分類以編輯或刪除。", "Drag the handles to reorder. Tap a custom category to edit or delete."],
+  categoryDeleteMove: ["確定刪除這個分類？其中的工具將移至「其他」，作品中的歷史紀錄不受影響。", "Delete this category? Its tools will move to Other. Project history will be preserved."],
+  hook: ["鉤針", "Crochet hooks"],
+  straight: ["直棒針", "Straight needles"],
+  circular: ["環形棒針", "Circular needles"],
+  double: ["雙頭棒針", "Double-pointed needles"],
+  interchange: ["可替換式輪針", "Interchangeable needles"],
+  deduct: ["扣除線材庫存", "Deduct yarn stock"],
+  skip: ["不扣除", "Skip"],
+  deductInfo: ["選擇要更新的線材；未勾選不扣除。已扣除的用量只需調整差額。", "Choose yarn to update. Previously deducted usage is adjusted only by the difference."],
+  used: ["使用量", "Usage"],
+  previous: ["已扣除", "Previously deducted"],
+  difference: ["差額", "Difference"],
+  invalid: ["請檢查輸入資料。", "Please check the entered values."],
+  confirmDelete: ["確定刪除此紀錄？此操作無法復原。", "Delete this record? This cannot be undone."],
+  confirmReset: ["確定將此分段行數歸零並取消完成標記？", "Reset rows to zero and clear completion? "],
+  confirmClear1: ["確定清除 wip. 的所有資料及照片？", "Clear all wip. records and photos?"],
+  confirmClear2: ["此操作無法復原。請確認已備份。", "This cannot be undone. Confirm you have a backup."],
+  saved: ["已儲存", "Saved"],
+  failed: ["儲存失敗，請先備份並確認儲存空間。", "Save failed. Back up and check storage space."],
+  stockError: ["庫存不足或單位無法換算。", "Insufficient stock or units cannot be converted."],
+  backupInvalid: ["備份無效或版本不相容，未變更目前資料。", "Invalid or incompatible backup. Current data is unchanged."],
+  restore1: ["備份通過檢查。還原將覆蓋目前所有 wip. 資料。", "Backup verified. Restore will replace all current wip. data."],
+  restore2: ["已產生目前資料的備份下載。請確認已保存該檔案，再繼續覆蓋。", "A backup download of current data was created. Confirm it is saved before replacing."],
+  restoreDone: ["還原完成", "Restore complete"],
+  backupDone: ["已產生備份下載，請確認已保存檔案。", "Backup download created. Please confirm the file is saved."],
+  backupUnavailable: ["無法完成備份／還原。原資料未經確認不會清除。", "Could not complete backup/restore. Original data is not cleared without confirmation."],
+  selectYarn: ["選擇線材與色號", "Select yarn and color"],
+  selectTool: ["選擇工具", "Select tool"],
+  none: ["無", "None"],
+  more: ["更多選項", "More options"],
+  untitled: ["未命名", "Untitled"],
+  initialSegment: ["主要計數", "Main counter"],
+  unavailable: ["來源已移除", "Source removed"],
+  override: ["個別色號規格（選填）", "Color-specific specifications (optional)"],
+  noMatch: ["找不到符合的紀錄", "No matching records"],
+  completeDate: ["完成日期", "Completion date"],
+  costNote: ["若來源為外幣，請自行換算為新台幣。", "For foreign currencies, enter your own converted TWD amount."],
+  linked: ["已連結材料庫", "Linked to Stash"],
+  clearDate: ["取消完成將清除完成日期，保留照片與計數。", "Reopening clears the completion date but keeps photos and counts."],
+  moveUp: ["上移", "Move up"],
+  moveDown: ["下移", "Move down"],
+  photoFailed: ["圖片無法讀取或儲存。", "Could not read or save image."],
+  purchaseEditStock: ["同步調整原購買紀錄的庫存差額", "Adjust the stock difference for this purchase"],
+  deletePurchaseStock: ["刪除購買紀錄時，是否同時撤銷原本增加的庫存？", "Also reverse the original stock addition?"],
+  stockCorrection: ["已校正", "Adjusted"],
+  reviewStock: ["更新／調整庫存", "Update / adjust stock"],
+  date: ["日期", "Date"],
+  keep: ["保留", "Keep"],
+  remove: ["移除", "Remove"],
+  unknown: ["未設定", "Not set"],
+  choose: ["選擇", "Choose"],
+  close: ["關閉", "Close"],
+  duplicate: ["此名稱已存在", "This name already exists"],
+  noStockChange: ["無庫存異動", "No stock change"],
+  selectPhoto: ["選擇圖片", "Choose images"],
+  lastBackupUnknown: ["尚未備份", "Not yet backed up"],
+  version: ["版本", "Version"],
+  completeWarning: ["完成後可新增成品照片，也可以隨時恢復編織中。", "After completion you can add finished photos or reopen the project."],
+  stockUnitUnknown: ["未知每球重量時，球數與重量分開保存，不會強制換算。", "Without ball weight, balls and grams stay separate; no forced conversion."],
+  purchaseRecordOnly: ["只保留購買紀錄", "Keep purchase record only"],
+  deleteAllYarn: ["刪除此款線材及所有色號？已引用的作品資訊仍保留。", "Delete this yarn and all colors? Project snapshots are retained."],
+  deleteUsage: ["刪除使用紀錄時，已扣除的庫存不會自動退回。請先調整庫存（如需）。", "Deleting usage does not automatically return deducted stock. Adjust stock first if needed."],
+  noColor: ["未指定色號", "Unspecified color"],
+  selectPurchase: ["選擇購買紀錄", "Select purchase"],
+  materialName: ["材料名稱", "Material name"]
+};
+
+// ============================================================
+// 03｜資料初始化、儲存與共用數值工具
+// ============================================================
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+const today = () => {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-")
+};
+const fresh = () => ({
+  schemaVersion: SCHEMA,
+  settings: {
+    lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh": "en",
+    bg: "#F5F0E7",
+    fg: "#655044",
+    awake: true,
+    lastBackup: null
+  },
+  projects: [],
+  yarns: [],
+  tools: [],
+  categories: ["hook", "straight", "circular", "double", "interchange", "other"].map(id => ({
+    id,
+    builtin: true
+  })),
+  deductions: {}
+});
+let D;
+try {
+  D = JSON.parse(localStorage.getItem(KEY) || "null") || fresh();
+  if (D.schemaVersion !== SCHEMA) throw Error("Version");
+} catch (e) {
+  D = fresh();
+  setTimeout(() => toast("讀取資料失敗 / Could not read saved data"), 100)
+}
+const t = k => dict[k]?.[D.settings.lang === "zh" ? 0: 1] || k;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
+const num = v => Number(v) || 0, rounded = v => Math.round(v * 10000) / 10000, fmt = v => Number(v).toLocaleString(D.settings.lang === "zh" ? "zh-TW": "en", {
+  maximumFractionDigits: 4
+}), isNum = v => typeof v === "number" && Number.isFinite(v) && v >= 0;
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(D))
+}
+
+function change(fn, refresh = true) {
+  let old = clone(D);
+  try {
+    fn();
+    save();
+    if (refresh) render();
+    return true
+  } catch (e) {
+    D = old;
+    toast(e.message === t("stockError") ? e.message: t("failed"));
+    return false
+  }
+}
+
+// ============================================================
+// 04｜頁面狀態與主題
+// ============================================================
+let route = {
+  page: "projects"
+}, trail = [], stashTab = "yarn", showCompleted = true, yarnSearch = "", toolSearch = "", yarnSort = "hand", toolSort = "bySize", stockFilter = "all", openYarns = new Set(), openSections = new Set(["general"]), countsOpen = false, modalResolve = null, toastTimer, lock = null, dbPromise = null, objectUrls = [];
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.hidden = true, 4000)
+}
+
+function applyTheme() {
+  document.documentElement.style.setProperty("--bg", D.settings.bg);
+  document.documentElement.style.setProperty("--fg", D.settings.fg);
+  document.documentElement.lang = D.settings.lang === "zh" ? "zh-Hant": "en";
+  document.querySelector('meta[name=theme-color]').content = D.settings.bg
+}
+const P = () => D.projects.find(x => x.id === route.pid), Y = () => D.yarns.find(x => x.id === route.yid), C = () => Y()?.colors.find(x => x.id === route.cid), T = () => D.tools.find(x => x.id === route.tid);
+const total = p => p.segments.reduce((a, s) => a + s.rows, 0), target = p => p.targetMode === "manual" ? p.target: p.targetMode === "auto" ? p.segments.reduce((a, s) => a
++ (s.target || 0), 0): 0;
+
+// ============================================================
+// 05｜共用介面、導覽、表單與對話框
+// ============================================================
+const status = done => done ? '<span class="status-done" aria-label="' + t("completed") + '">✓</span>': '<span class="status-dot" aria-label="'
++ t("inProgress") + '"></span>';
+const btn = (label, action, cls = "", attrs = "") => '<button type="button" class="' + cls + '" data-action="'
++ esc(action) + '" ' + attrs + '>' + esc(label) + '</button>';
+const add = (label, action) => btn("＋ " + label, action, "add");
+const blank = () => '<div class="empty">' + t("noItems") + '</div>';
+const detail = (page, params = {}) => {
+  trail.push({
+    ...route
+  });
+  route = {
+    page,
+    ...params
+  };
+  countsOpen = false;
+  render();
+  window.scrollTo(0, 0)
+};
+
+function back() {
+  route = trail.pop() || {
+    page: "projects"
+  };
+  render();
+  window.scrollTo(0, 0)
+}
+
+function root(page) {
+  trail = [];
+  route = {
+    page
+  };
+  render();
+  window.scrollTo(0, 0)
+}
+
+function heading(title, right = "", brand = false) {
+  return '<header class="header">' + (trail.length ? btn("‹", "back", "icon", 'aria-label="' + t("back") + '"'): "<span></span>")
+  + '<h1 class="' + (brand ? "brand": "") + '">' + title + '</h1>' + (right || "<span></span>") + '</header>'
+}
+
+function section(title, body, right = "") {
+  return '<div class="section-head"><h2>' + esc(title) + '</h2>' + right + '</div>' + body
+}
+
+function kv(label, value, link = false) {
+  if (value === undefined || value === null || value === "") return "";
+  let txt = esc(value);
+  if (link && /^https?:\/\//i.test(String(value))) txt = '<a style="color:inherit" target="_blank" rel="noopener noreferrer" href="'
+  + esc(value) + '">' + txt + '</a>';
+  return '<div class="kv"><span class="muted">' + esc(label) + '</span><span>' + txt + '</span></div>'
+}
+
+function progress(r, g) {
+  return g > 0 ? '<div class="progress"><i style="width:' + Math.min(r / g * 100, 100) + '%"></i></div><small>'
+  + fmt(r / g * 100) + '%</small>': ""
+}
+
+function thumb(ref, emoji = "🧶") {
+  return ref ? '<img class="thumb" data-img="' + esc(ref) + '" alt="">': '<span class="thumb placeholder">' + emoji
+  + '</span>'
+}
+
+function cover(o) {
+  return o.cover && o.photos?.includes(o.cover) ? o.cover: o.photos?.[0]
+}
+
+function formField(key, label, type = "text", opts = {}) {
+  return {
+    key,
+    label,
+    type,
+    ...opts
+  }
+}
+const F = formField;
+
+function fieldsHtml(fields, values) {
+  return fields.map(f => {
+    let v = values[f.key] ?? f.default ?? "";
+    let common = ' name="' + esc(f.key) + '" ' + (f.required ? "required ": "") + (f.type === "number" ? 'min="'
+    + (f.min ?? 0) + '" step="' + (f.step ?? "any") + '" ': "");
+    let input = f.type === "textarea" ? '<textarea ' + common + '>' + esc(v) + '</textarea>': f.type === "select" ? '<select '
+    + common + '>' + f.options.map(o => '<option value="' + esc(o[0]) + '" ' + (String(v) === String(o[0]) ? "selected": "")
+    + '>' + esc(o[1]) + '</option>').join("") + '</select>': f.type === "checkbox" ? '<label class="check"><input type="checkbox" name="'
+    + esc(f.key) + '" ' + (v ? "checked": "") + '> ' + esc(f.label) + '</label>': '<input type="' + esc(f.type)
+    + '" ' + common + ' value="' + esc(v) + '" ' + (f.type === "number" ? 'inputmode="decimal"': "") + '>';
+    return f.type === "checkbox" ? input: '<label><span class="label">' + esc(f.label) + '</span>' + input + '</label>'
+  }).join("")
+}
+
+function modalClose(v) {
+  const m = $("#modal");
+  if (m.open) m.close();
+  m.innerHTML = "";
+  let r = modalResolve;
+  modalResolve = null;
+  if (r) r(v)
+}
+
+function modalOpen(html) {
+  if (modalResolve) modalClose(null);
+  let m = $("#modal");
+  m.innerHTML = html;
+  m.showModal();
+  return new Promise(r => modalResolve = r)
+}
+
+async function ask(title, message, ok = t("confirm")) {
+  let p = modalOpen('<h2>' + esc(title) + '</h2><p class="wrap">' + esc(message) + '</p><div class="actions"><button data-modal="cancel">'
+  + t("cancel") + '</button><button class="primary" data-modal="yes">' + esc(ok) + '</button></div>');
+  return !!await p
+}
+
+async function form(title, fields, values = {}, opts = {}) {
+  let p = modalOpen('<h2>' + esc(title) + '</h2><form id="editor" class="fields">' + (opts.intro ? '<small>'
+  + esc(opts.intro) + '</small>': "") + fieldsHtml(fields, values) + (opts.extra || "") + '<div class="error" role="alert"></div><div class="actions"><button type="button" data-modal="cancel">'
+  + t("cancel") + '</button><button class="primary" type="submit">' + t("save") + '</button></div></form>');
+  const f = $("#editor");
+  if (opts.setup) opts.setup(f);
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    let result = {};
+    for (const a of fields) {
+      const el = f.elements[a.key];
+      if (!el) continue;
+      let v = a.type === "checkbox" ? el.checked: el.value.trim();
+      if (a.type === "number") v = v === "" ? null: Number(v);
+      if (a.required && (v === "" || v === null)) {
+        f.querySelector(".error").textContent = t("invalid");
+        return
+      }
+      if (a.type === "number" && v !== null && (!isNum(v) || (a.step === 1 && !Number.isSafeInteger(v)))) {
+        f.querySelector(".error").textContent = t("invalid");
+        return
+      }
+      result[a.key] = v
+    }
+    let error = opts.validate?.(result);
+    if (error) {
+      f.querySelector(".error").textContent = error;
+      return
+    }
+    modalClose(result)
+  });
+  return await p
+}
+
+async function choose(title, items, intro = "") {
+  let p = modalOpen('<h2>' + esc(title) + '</h2>' + (intro ? '<p class="muted">' + esc(intro) + '</p>': "") + '<div class="list">'
+  + (items.length ? items.map((r, i) => '<button style="text-align:left" data-choice="' + i + '">' + esc(r.label)
+  + (r.sub ? '<br><small>' + esc(r.sub) + '</small>': "") + '</button>').join(""): blank()) + '</div><div class="actions"><button data-modal="cancel">'
+  + t("cancel") + '</button></div>');
+  let i = await p;
+  return typeof i === "number" ? items[i]: null
+}
+$("#modal").addEventListener("click", e => {
+  let b = e.target.closest("[data-modal],[data-choice]");
+  if (!b) return;
+  if (b.dataset.modal) modalClose(b.dataset.modal === "yes");
+  else modalClose(Number(b.dataset.choice))
+});
+$("#modal").addEventListener("cancel", e => {
+  e.preventDefault();
+  modalClose(null)
+});
+
+// ============================================================
+// 06｜頁面渲染：作品清單與計數器
+// ============================================================
+function render() {
+  applyTheme();
+  let a = $("#app"), nav = $("#nav");
+  a.classList.toggle("detail", trail.length > 0);
+  nav.hidden = trail.length > 0;
+  nav.style.display = trail.length ? "none": "grid";
+  nav.innerHTML = [["projects", "🧶"], ["stash", "🧺"], ["settings", "⚙️"]].map(([p, e]) => btn(e, "root:" + p, route.page === p ? "current": "", 'aria-label="'
+  + t(p) + '" title="' + t(p) + '"')).join("");
+  let result = ({
+    projects: renderProjects,
+    project: renderProject,
+    info: renderInfo,
+    notes: renderNotes,
+    stash: renderStash,
+    yarn: renderYarn,
+    color: renderColor,
+    tool: renderTool,
+    settings: renderSettings
+  })[route.page]?.();
+  a.innerHTML = result || heading("wip.", "", true) + blank();
+  wireDrag();
+  hydrateImages();
+  syncWake()
+}
+
+function renderProjects() {
+  let list = done => D.projects.filter(p => p.done === done).map(p => '<div class="item" data-id="' + p.id + '"><span class="grip" data-grip aria-label="'
+  + t("sort") + '">⋮⋮</span><button class="open" data-action="openProject:' + p.id + '">' + status(p.done) + '<span class="grow"><strong>'
+  + esc(p.name) + '</strong><br><small>' + (done ? esc(p.info.end || t("completed")): fmt(total(p)) + (target(p) > 0 ? " / "
+  + fmt(target(p)): "") + " " + t("rows")) + '</small></span><span class="arrow">›</span></button></div>').join("");
+  return heading("work in progress", "", false) + section(t("inProgress"), '<div class="list" data-sort="projectOpen">'
+  + (list(false) || blank()) + '</div>') + '<div style="margin-top:12px">' + add(t("addProject"), "newProject")
+  + '</div><div class="line"></div><button class="plain row spread" style="width:100%;padding-left:0;text-align:left" data-action="toggleCompleted"><h3>'
+  + t("completed") + ' · ' + D.projects.filter(p => p.done).length + '</h3><span>' + (showCompleted ? "⌃": "⌄")
+  + '</span></button>' + (showCompleted ? '<div class="list" data-sort="projectDone">' + (list(true) || blank())
+  + '</div>': "")
+}
+
+function segmentEdit(p, s) {
+  return form(t("edit") + " " + t("segment"), [F("name", t("name"), "text", {
+    required: true
+  }), F("rows", t("currentRows"), "number", {
+    required: true,
+    step: 1
+  }), F("target", t("target"), "number", {
+    step: 1,
+    min: 1
+  }), F("done", t("completed"), "checkbox")], s)
+}
+
+function renderProject() {
+  let p = P();
+  if (!p) return heading(t("projects")) + blank();
+  let s = p.segments.find(x => x.id === p.active) || p.segments[0], g = target(p), sum = total(p), title = '<button class="title-btn" data-action="renameProject">'
+  + esc(p.name) + '</button>';
+  let menu = btn("⋯", "projectMenu", "icon", 'aria-label="' + t("more") + '"');
+  let top = heading(title, menu) + '<div class="pair">' + btn("ⓘ " + t("info"), "projectInfo") + btn("▤ " + t("notes"), "projectNotes")
+  + '</div>';
+  let totals = '<div class="total"><button class="plain" data-action="overallTarget"><small>' + t("totalRows")
+  + '</small><strong>' + fmt(sum) + (g > 0 ? " / " + fmt(g): "") + '</strong>' + progress(sum, g) + '</button>'
+  + (p.targetMode === "auto" && p.segments.some(x => !x.target) ? '<small style="display:block">' + p.segments.filter(x => x.target).length
+  + '/' + p.segments.length + ' ' + (D.settings.lang === "zh" ? "段已設定目標": "segments have targets") + '</small>': "")
+  + '</div>';
+  let segList = '<div class="list" data-sort="segments">' + p.segments.map(x => '<div class="item ' + (x.id === s.id ? "selected": "")
+  + '" data-id="' + x.id + '"><span class="grip" data-grip>⋮⋮</span><button class="icon" data-action="toggleSegment:'
+  + x.id + '" aria-label="' + t(x.done ? "undoDone": "done") + '">' + status(x.done) + '</button><button class="open" data-action="selectSegment:'
+  + x.id + '"><span class="grow wrap">' + esc(x.name) + '</span><span>' + fmt(x.rows) + (x.target ? " / " + fmt(x.target): "")
+  + '</span></button>' + btn("⋯", "segmentMenu:" + x.id, "icon", 'aria-label="' + t("edit") + '"') + '</div>').join("")
+  + '</div>';
+  if (p.done) return top + '<div class="total">' + status(true) + ' <strong style="font-size:1.25rem">' + t("completed")
+  + '</strong><small>' + esc(p.info.start || "") + (p.info.start && p.info.end ? " — ": "") + esc(p.info.end || "")
+  + '</small></div>' + gallery(p, "project", true) + totals + btn((countsOpen ? "⌃ ": "⌄ ") + t("viewCounts"), "toggleCounts", "add")
+  + (countsOpen ? '<div style="margin-top:12px">' + segList + '</div>': "") + '<div class="line"></div>' + btn(t("undoDone"), "reopenProject", "add");
+  return top + totals + '<div class="counter"><div class="row" style="justify-content:center">' + btn("☀", "wakeToggle", "icon", 'aria-label="'
+  + t("awake") + '" title="' + t("awake") + '" aria-pressed="' + D.settings.awake + '" style="opacity:' + (D.settings.awake ? 1: .45)
+  + '"') + '<button class="plain" data-action="segmentMenu:' + s.id + '">' + esc(s.name) + '</button></div><button class="big-count" data-action="editSegment:'
+  + s.id + '" aria-label="' + t("currentRows") + '">' + fmt(s.rows) + '</button>' + (s.target ? '<div><small>'
+  + t("target") + ': ' + fmt(s.target) + '</small>' + progress(s.rows, s.target) + '</div>': "") + '<div class="counter-controls">'
+  + btn("−1", "count:-1", "count-secondary") + btn("+1", "count:1", "count-plus") + btn("＋▤", "newSegment", "count-secondary", 'aria-label="'
+  + t("addSegment") + '" title="' + t("addSegment") + '"') + '</div><small>' + t("awake") + " " + (D.settings.awake ? "●": "○")
+  + '</small></div><div class="line"></div>' + (p.segments.length > 1 ? section(t("segments"), segList): "")
+  + '<div class="stack" style="margin-top:15px">' + btn(t("done"), "completeProject", "add") + '</div>'
+}
+
+// ============================================================
+// 07｜作品資訊與備註
+// ============================================================
+const baseFields = () => [F("kind", t("kind")), F("method", t("method"), "select", {
+  options: [["", t("none")], ...["knit", "crochet", "mixed", "other"].map(k => [k, t(k)])]
+}), F("start", t("start"), "date"), F("end", t("end"), "date"), F("pattern", t("pattern")), F("source", t("source")), F("size", t("size"))];
+const projectToolFields = () => [F("name", t("toolName"), "text", {
+  required: true
+}), F("spec", t("spec")), F("brand", t("brand"))];
+const projectYarnFields = () => [F("name", t("yarnName"), "text", {
+  required: true
+}), F("brand", t("brand")), F("color", t("color")), F("gramsPer", t("gramsPer"), "number"), F("metersPer", t("metersPer"), "number"), F("ballsUsed", t("ballsUsed"), "number"), F("weightUsed", t("weightUsed"), "number"), F("note", t("purpose"), "textarea")];
+const customFields = () => [F("name", t("field"), "text", {
+  required: true
+}), F("value", t("value"), "textarea")];
+const costFields = () => [F("name", t("materialName"), "text", {
+  required: true
+}), F("amount", t("amount") + " (NT$)", "number", {
+  required: true
+}), F("note", t("note"), "textarea")];
+
+function fieldsView(fields, o) {
+  return fields.map(f => {
+    let v = o[f.key];
+    if (f.type === "select") v = f.options.find(r => r[0] === v)?.[1] || v;
+    return kv(f.label, v, f.key === "source" || f.key === "storeUrl")
+  }).join("")
+}
+
+function recordList(records, group, fields) {
+  return '<div class="list">' + (records.map(o => '<div class="card"><div class="row spread"><strong class="wrap">'
+  + esc(o.name || o.title || t("untitled")) + '</strong>' + btn("⋯", "recordMenu:" + group + ":" + o.id, "icon")
+  + '</div>' + fieldsView(fields.filter(f => f.key !== "name"), o) + (o.sourceId ? '<small>' + t("linked") + '</small>': "")
+  + '</div>').join("") || blank()) + '</div><div style="margin-top:10px">' + add(t(({
+    tools: "addTool",
+    yarn: "addYarn",
+    costs: "addCost",
+    custom: "addField"
+  })[group] || "addField"), "newRecord:" + group) + '</div>'
+}
+
+function collapse(id, label, body, summary = "") {
+  return '<details class="collapse" data-section="' + id + '" ' + (openSections.has(id) ? "open": "") + '><summary>'
+  + esc(label) + (summary ? ' <small>' + esc(summary) + '</small>': "") + '</summary><div class="inside">' + body
+  + '</div></details>'
+}
+
+function renderInfo() {
+  let p = P();
+  if (!p) return heading(t("info")) + blank();
+  return heading(t("info")) + '<h2 style="text-align:center">' + esc(p.name) + '</h2><div class="stack">' + collapse("general", t("general"), fieldsView(baseFields(), p.info)
+  + btn(t("edit"), "editInfo", "add")) + collapse("tools", t("tools"), recordList(p.tools, "tools", projectToolFields()), String(p.tools.length))
+  + collapse("yarn", t("yarn"), recordList(p.yarn, "yarn", projectYarnFields()), String(p.yarn.length)) + collapse("costs", t("cost"), '<div class="total"><small>'
+  + t("totalCost") + '</small><strong>NT$ ' + fmt(p.costs.reduce((a, c) => a + c.amount, 0)) + '</strong></div>'
+  + recordList(p.costs, "costs", costFields()) + '<div style="margin-top:8px">' + btn(t("fromPurchase"), "costFromPurchase", "add")
+  + '</div>') + collapse("custom", t("custom"), recordList(p.custom, "custom", customFields()), String(p.custom.length))
+  + '</div>'
+}
+
+function renderNotes() {
+  let p = P();
+  if (!p) return heading(t("notes")) + blank();
+  return heading(t("notes"), btn("＋", "newNote", "icon", 'aria-label="' + t("addNote") + '"')) + '<h2 style="text-align:center">'
+  + esc(p.name) + '</h2><div class="list">' + (p.notes.map(n => '<article class="card"><div class="row spread"><h3 class="wrap">'
+  + esc(n.title || t("untitled")) + '</h3>' + btn("⋯", "noteMenu:" + n.id, "icon") + '</div><div class="note-content">'
+  + esc(n.content) + '</div>' + gallery(n, "note:" + n.id, true) + '</article>').join("") || blank()) + '</div><div style="margin-top:12px">'
+  + add(t("addNote"), "newNote") + '</div>'
+}
+
+// ============================================================
+// 08｜材料庫：欄位、庫存與清單渲染
+// ============================================================
+function yarnFields() {
+  return [F("name", t("yarnName"), "text", {
+    required: true
+  }), F("brand", t("brand")), F("fiber", t("fiber")), F("gramsPer", t("gramsPer"), "number", {
+    min: .0001
+  }), F("metersPer", t("metersPer"), "number"), F("note", t("note"), "textarea")]
+}
+
+function colorFields() {
+  return [F("code", t("color")), F("name", t("colorName")), F("gramsPer", t("gramsPer") + " · " + t("override"), "number", {
+    min: .0001
+  }), F("metersPer", t("metersPer") + " · " + t("override"), "number"), F("note", t("note"), "textarea")]
+}
+
+function catName(id) {
+  let c = D.categories.find(x => x.id === id);
+  return c?.builtin ? t(id): c?.name || id
+}
+
+function toolFields() {
+  return [F("category", t("type"), "select", {
+    options: D.categories.map(c => [c.id, catName(c.id)])
+  }), F("name", t("toolName"), "text", {
+    required: true
+  }), F("spec", t("spec")), F("length", t("length")), F("brand", t("brand")), F("qty", t("owned"), "number", {
+    step: 1,
+    required: true,
+    default: 1
+  }), F("price", t("price"), "number"), F("date", t("purchaseDate"), "date"), F("storeUrl", t("storeUrl")), F("note", t("note"), "textarea")]
+}
+const weight = (y, c) => c.gramsPer ?? y.gramsPer ?? null;
+const meters = (y, c) => c.metersPer ?? y.metersPer ?? null;
+const colorLabel = c => [c.code, c.name].filter(Boolean).join(" · ") || t("noColor");
+
+function stockValue(y, c) {
+  if (c.stock === null || c.stock === undefined) return null;
+  const w = weight(y, c);
+  return w > 0 ? rounded(c.stock.g + c.stock.b * w): {
+    g: c.stock.g,
+    b: c.stock.b
+  }
+}
+
+function stockText(y, c) {
+  let v = stockValue(y, c);
+  if (v === null) return t("stockUnknown");
+  if (typeof v === "number") return v === 0 ? t("outStock"): fmt(v) + " g · ≈ " + fmt(v / weight(y, c)) + " "
+  + t("balls");
+  let a = [];
+  if (v.b) a.push(fmt(v.b) + " " + t("balls"));
+  if (v.g) a.push(fmt(v.g) + " g");
+  return a.join(" + ") || t("outStock")
+}
+
+function stockPositive(y, c) {
+  let v = stockValue(y, c);
+  return v === null ? null: typeof v === "number" ? v > 0: v.b > 0 || v.g > 0
+}
+
+function adjustStock(y, c, qty, unit, reason, ref = "", adjust = false) {
+  let stock = c.stock ? clone(c.stock): {
+    g: 0,
+    b: 0
+  };
+  let w = weight(y, c);
+  let delta;
+  if (w > 0) {
+    let prev = stock.g + stock.b * w;
+    let amount = unit === "b" ? qty * w: qty;
+    let result = adjust ? amount: prev + amount;
+    if (result < - .00001) throw Error(t("stockError"));
+    delta = rounded(result - prev);
+    stock = {
+      g: Math.max(0, rounded(result)),
+      b: 0
+    };
+    unit = "g"
+  } else {
+    let prev = stock[unit];
+    let result = adjust ? qty: prev + qty;
+    if (result < - .00001) throw Error(t("stockError"));
+    delta = rounded(result - prev);
+    stock[unit] = Math.max(0, rounded(result))
+  }
+  c.stock = stock;
+  c.history.unshift({
+    id: uid(),
+    date: new Date().toISOString(),
+    delta,
+    unit,
+    reason,
+    ref
+  });
+  return {
+    delta,
+    unit
+  }
+}
+
+function convertDelta(y, c, qty, unit) {
+  let w = weight(y, c);
+  return w > 0 ? {
+    qty: unit === "b" ? qty * w: qty,
+    unit: "g"
+  }: {
+    qty,
+    unit
+  }
+}
+const stockQty = (y, c) => {
+  let v = stockValue(y, c);
+  return v === null ? - 1: typeof v === "number" ? v: 0
+};
+const sortBy = (items, by, fn) => by === "hand" ? items: [...items].sort((a, b) => fn(a, b));
+
+function renderStash() {
+  let isY = stashTab === "yarn", query = isY ? yarnSearch: toolSearch, sort = isY ? yarnSort: toolSort;
+  let controls = '<div class="tabs">' + btn(t("yarn"), "stashTab:yarn", isY ? "active-tab": "") + btn(t("tools"), "stashTab:tools", !isY ? "active-tab": "")
+  + '</div><div class="search-row"><input id="stash-search" placeholder="' + t("search") + '" value="' + esc(query)
+  + '" aria-label="' + t("search") + '"><select id="stash-sort" aria-label="' + t("sort") + '">' + (isY ?["hand", "byName", "byBrand", "byStock"]: ["hand", "bySize", "byName", "byBrand"]).map(k => '<option value="'
+  + k + '" ' + (sort === k ? "selected": "") + '>' + t(k) + '</option>').join("") + '</select></div>';
+  if (isY) {
+    let q = query.toLowerCase(), matches = D.yarns.filter(y => (y.name + " " + y.brand + " " + y.colors.map(c => colorLabel(c)).join(" ")).toLowerCase().includes(q));
+    matches = sortBy(matches, sort, (a, b) => sort === "byStock" ? b.colors.reduce((n, c) => n + Math.max(0, stockQty(b, c)), 0) - a.colors.reduce((n, c) => n
+    + Math.max(0, stockQty(a, c)), 0): String(sort === "byBrand" ? a.brand: a.name).localeCompare(String(sort === "byBrand" ? b.brand: b.name)));
+    let hit = c => stockFilter === "all" || (stockPositive(D.yarns.find(y => y.colors.includes(c)), c) === (stockFilter === "inStock"));
+    let cards = matches.map(y => {
+      let colors = y.colors.filter(hit);
+      if (stockFilter !== "all" && !colors.length) return "";
+      let pic = cover(y) || cover(colors.find(c => cover(c)) || {});
+      return '<div class="card" data-id="' + y.id + '"><div class="row">' + (sort === "hand" && !q && stockFilter === "all" ? '<span class="grip" data-grip>⋮⋮</span>': "")
+      + '<button class="open row plain grow" style="text-align:left;padding:0" data-action="openYarn:' + y.id + '">'
+      + thumb(pic) + '<span class="grow"><strong class="wrap">' + esc(y.name) + '</strong><br><small>' + esc([y.brand, y.gramsPer ? y.gramsPer
+      + " g": "", y.metersPer ? y.metersPer + " m": ""].filter(Boolean).join(" · ")) + '</small><br><small>' + colors.length
+      + ' ' + (D.settings.lang === "zh" ? "色": "colors") + '</small></span>›</button>' + btn(openYarns.has(y.id) ? "⌃": "⌄", "toggleYarn:"
+      + y.id, "icon") + '</div>' + (openYarns.has(y.id) ? '<div class="list" style="margin-top:10px">' + colors.map(c => '<button class="row" data-action="openColor:'
+      + y.id + ":" + c.id + '" style="text-align:left">' + thumb(cover(c)) + '<span class="grow wrap">' + esc(colorLabel(c))
+      + '<br><small>' + esc(stockText(y, c)) + '</small></span>›</button>').join("") + add(t("addColor"), "newColor:"
+      + y.id) + '</div>': "") + '</div>'
+    }).join("");
+    return heading(t("stash")) + controls + '<div class="tabs" style="grid-template-columns:repeat(3,1fr);margin-top:10px">'
+    +["all", "inStock", "outStock"].map(x => btn(t(x), "stockFilter:" + x, stockFilter === x ? "active-tab": "")).join("")
+    + '</div><div class="list" ' + (sort === "hand" && !q && stockFilter === "all" ? 'data-sort="yarns"': "") + '>'
+    + (cards || blank()) + '</div><div style="margin-top:12px">' + add(t("addYarn"), "newYarn") + '</div>'
+  }
+  let q = query.toLowerCase(), cards = D.categories.map(c => {
+    let items = D.tools.filter(x => x.category === c.id &&[x.name, x.brand, x.spec, x.length, catName(c.id)].join(" ").toLowerCase().includes(q));
+    items = sortBy(items, sort, (a, b) => String(sort === "bySize" ? a.spec: sort === "byBrand" ? a.brand: a.name).localeCompare(String(sort === "bySize" ? b.spec: sort === "byBrand" ? b.brand: b.name), undefined, {
+      numeric: true
+    }));
+    if (!items.length) return "";
+    return section(catName(c.id), '<div class="list" ' + (sort === "hand" && !q ? 'data-sort="tools:' + c.id + '"': "")
+    + '>' + items.map(x => '<div class="item" data-id="' + x.id + '">' + (sort === "hand" && !q ? '<span class="grip" data-grip>⋮⋮</span>': "")
+    + '<button class="open" data-action="openTool:' + x.id + '"><span class="grow"><strong>' + esc(x.spec || x.name)
+    + '</strong><br><small>' + esc([x.name, x.brand, x.length].filter(Boolean).join(" · ")) + '</small></span><span>× '
+    + fmt(x.qty) + '</span>›</button></div>').join("") + '</div>')
+  }).join("");
+  return heading(t("stash")) + controls + '<div style="margin-top:10px">' + (cards || blank()) + '<div class="stack" style="margin-top:14px">'
+  + add(t("addTool"), "newTool") + btn(t("manageCategories"), "manageCategories", "add") + '</div>'
+}
+
+function customList(o, group) {
+  return section(t("custom"), '<div class="list">' + (o.custom ||[]).map(c => '<div class="item"><span class="grow wrap"><strong>'
+  + esc(c.name) + '</strong><br><small>' + esc(c.value) + '</small></span>' + btn("⋯", "customMenu:" + group
+  + ":" + c.id, "icon") + '</div>').join("") + add(t("addField"), "customAdd:" + group) + '</div>')
+}
+
+function related(kind, id) {
+  let ps = D.projects.filter(p => (kind === "yarn" ? p.yarn: p.tools).some(x => x.sourceId === id));
+  return section(t("related"), '<div class="list">' + (ps.map(p => '<button class="row" data-action="openProject:'
+  + p.id + '">' + status(p.done) + '<span class="grow wrap" style="text-align:left">' + esc(p.name) + '</span>›</button>').join("") || blank())
+  + '</div>')
+}
+
+function renderYarn() {
+  let y = Y();
+  return heading(esc(y.name), btn("⋯", "yarnMenu", "icon")) + gallery(y, "yarn", true) + fieldsView(yarnFields().filter(f => f.key !== "name"), y)
+  + section(t("color"), '<div class="list">' + (y.colors.map(c => '<button class="row" data-action="openColor:'
+  + y.id + ":" + c.id + '" style="text-align:left">' + thumb(cover(c)) + '<span class="grow wrap">' + esc(colorLabel(c))
+  + '<br><small>' + esc(stockText(y, c)) + '</small></span>›</button>').join("") || blank()) + '</div><div style="margin-top:10px">'
+  + add(t("addColor"), "newColor:" + y.id) + '</div>') + customList(y, "yarn")
+}
+
+function renderColor() {
+  let y = Y(), c = C();
+  return heading(esc(colorLabel(c)), btn("⋯", "colorMenu", "icon")) + '<small>' + esc(y.name + " · " + (y.brand || ""))
+  + '</small>' + gallery(c, "color", true) + fieldsView(colorFields().filter(f => !["code", "name"].includes(f.key)), c)
+  + '<div class="total"><small>' + t("stock") + '</small><strong style="font-size:1.65rem">' + esc(stockText(y, c))
+  + '</strong><small>' + (!weight(y, c) ? t("stockUnitUnknown"): "") + '</small></div><div class="pair">' + btn("＋ "
+  + t("stockAdd"), "stock:add") + btn("− " + t("stockRemove"), "stock:remove") + '</div><div style="margin-top:8px">'
+  + btn(t("stockAdjust"), "stock:adjust", "add") + '</div>' + section(t("purchaseHistory"), '<div class="list">'
+  + (c.purchases.map(p => '<div class="card"><div class="row spread"><strong>' + esc(p.store || t("unknown"))
+  + '</strong>' + btn("⋯", "purchaseMenu:" + p.id, "icon") + '</div><small>' + esc(p.date || "") + '</small>'
+  + kv(t("purchaseQty"), fmt(p.qty) + " " + (p.unit === "b" ? t("balls"): "g")) + kv(t("unitPrice"), p.price === null ? "": p.currency
+  + " " + fmt(p.price)) + kv(t("purchaseTotal"), p.total === null ? "": p.currency + " " + fmt(p.total)) + kv(t("note"), p.note)
+  + '</div>').join("") || blank()) + '</div><div style="margin-top:10px">' + add(t("addPurchase"), "newPurchase")
+  + '</div>') + section(t("stockHistory"), '<div class="list">' + (c.history.map(h => '<div class="item"><div class="grow wrap">'
+  + esc(h.reason || t("stockAdjust")) + '<br><small>' + esc(h.date.slice(0, 10)) + '</small></div><strong class="nowrap">'
+  + (h.delta > 0 ? "+": "") + fmt(h.delta) + " " + (h.unit === "b" ? t("balls"): "g") + '</strong></div>').join("") || blank())
+  + '</div>') + customList(c, "color") + related("yarn", c.id)
+}
+
+function renderTool() {
+  let x = T();
+  return heading(esc(x.name), btn("⋯", "toolMenu", "icon")) + gallery(x, "tool", true) + fieldsView(toolFields().filter(f => f.key !== "name"), x)
+  + customList(x, "tool") + related("tool", x.id)
+}
+
+// ============================================================
+// 09｜設定頁面
+// ============================================================
+function renderSettings() {
+  return heading(t("settings")) + '<div class="card stack"><label><span class="label">' + t("language") + '</span><select id="lang"><option value="zh" '
+  + (D.settings.lang === "zh" ? "selected": "") + '>繁體中文</option><option value="en" ' + (D.settings.lang === "en" ? "selected": "")
+  + '>English</option></select></label><div class="row spread"><label for="bg">' + t("bg") + '</label><input id="bg" type="color" value="'
+  + esc(D.settings.bg) + '"></div><div class="row spread"><label for="fg">' + t("fg") + '</label><input id="fg" type="color" value="'
+  + esc(D.settings.fg) + '"></div>' + btn(t("resetColors"), "resetColors") + '</div>' + section(t("data"), '<div class="stack">'
+  + btn(t("export"), "export") + btn(t("import"), "import") + btn(t("clear"), "clear", "danger") + '<small style="text-align:center">'
+  + t("lastBackup") + ": " + esc(D.settings.lastBackup || t("lastBackupUnknown")) + '</small></div>') + '<footer class="footer">wip. · '
+  + t("version") + ' 1.0<br>Designed by LynnL2001</footer>'
+}
+
+// ============================================================
+// 10｜圖片顯示、壓縮與 IndexedDB 儲存
+// ============================================================
+function gallery(obj, where, upload) {
+  let photos = obj.photos ||[];
+  return '<div style="margin:12px 0">' + (photos.length ? '<div class="gallery">' + photos.map((id, i) => '<div class="photo"><img data-img="'
+  + id + '" data-action="viewPhoto:' + id + '" alt="' + t("photos") + '"><div class="controls">' + btn(cover(obj) === id ? "★": "☆", "coverPhoto:"
+  + where + ":" + id, "", 'title="' + t("cover") + '"') + btn("‹", "movePhoto:" + where + ":" + id + ":-1", "", i === 0 ? "disabled": "")
+  + btn("›", "movePhoto:" + where + ":" + id + ":1", "", i === photos.length - 1 ? "disabled": "") + btn("×", "deletePhoto:"
+  + where + ":" + id, "danger", 'aria-label="' + t("delete") + '"') + '</div></div>').join("") + '</div>': "")
+  + (upload ? add(t("addPhoto"), "addPhoto:" + where): "") + '</div>'
+}
+
+function imageOwner(parts) {
+  let name = parts.shift();
+  return name === "project" ? P(): name === "yarn" ? Y(): name === "color" ? C(): name === "tool" ? T(): name === "note" ? P()?.notes.find(n => n.id === parts.shift()): null
+}
+
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    let r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("images");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error)
+  });
+  return dbPromise
+}
+
+async function dbOp(mode, fn) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    let tx = db.transaction("images", mode), s = tx.objectStore("images"), r = fn(s);
+    tx.oncomplete = () => res(r?.result);
+    tx.onabort = tx.onerror = () => rej(tx.error || Error("IndexedDB"))
+  })
+}
+const imageGet = id => dbOp("readonly", s => s.get(id)), imagePut = (id, blob) => dbOp("readwrite", s => s.put(blob, id)), imageDelete = id => dbOp("readwrite", s => s.delete (id));
+
+function imageRefs(data = D) {
+  let ids = new Set();
+  function walk(o) {
+    if (!o || typeof o !== "object") return;
+    if (Array.isArray(o.photos)) o.photos.forEach(id => ids.add(id));
+    Object.values(o).forEach(walk)
+  }
+  walk(data);
+  return ids
+}
+
+async function cleanupImages() {
+  let refs = imageRefs();
+  try {
+    let keys = await dbOp("readonly", s => s.getAllKeys());
+    await Promise.all(keys.filter(id => !refs.has(id)).map(imageDelete))
+  } catch (e) {
+    toast(t("photoFailed"))
+  }
+}
+
+async function hydrateImages() {
+  objectUrls.forEach(URL.revokeObjectURL);
+  objectUrls = [];
+  for (let el of document.querySelectorAll("[data-img]")) {
+    try {
+      let b = await imageGet(el.dataset.img);
+      if (b && el.isConnected) {
+        let u = URL.createObjectURL(b);
+        objectUrls.push(u);
+        el.src = u
+      }
+    } catch (e) {
+      /* app remains usable */
+    }
+  }
+}
+
+async function compress(file, max) {
+  let img = new Image(), u = URL.createObjectURL(file);
+  try {
+    await new Promise((r, j) => {
+      img.onload = r;
+      img.onerror = j;
+      img.src = u
+    });
+    const scale = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * scale));
+    c.height = Math.max(1, Math.round(img.height * scale));
+    let ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((r, j) => c.toBlob(b => b ? r(b): j(Error()), "image/jpeg", max === 2400 ? .93: .87))
+  } finally {
+    URL.revokeObjectURL(u)
+  }
+}
+
+async function addPhotos(o) {
+  let p = modalOpen('<h2>' + t("addPhoto") + '</h2><form id="photoform" class="fields"><label>' + t("photoQuality")
+  + '<select name="quality"><option value="1600">' + t("standard") + '</option><option value="2400">' + t("highQuality")
+  + '</option></select></label><label>' + t("selectPhoto") + '<input type="file" name="files" accept="image/*" multiple required></label><div class="actions"><button type="button" data-modal="cancel">'
+  + t("cancel") + '</button><button class="primary">' + t("save") + '</button></div></form>');
+  $("#photoform").onsubmit = e => {
+    e.preventDefault();
+    let f = e.currentTarget;
+    modalClose({
+      quality: Number(f.elements.quality.value),
+      files: [...f.elements.files.files]
+    })
+  };
+  let v = await p;
+  if (!v) return;
+  let ids = [];
+  try {
+    for (let f of v.files) {
+      let b = await compress(f, v.quality), id = uid();
+      await imagePut(id, b);
+      ids.push(id)
+    }
+    if (!change(() => {
+      o.photos = [...(o.photos ||[]), ...ids];
+      o.cover = o.cover || o.photos[0]
+    })) throw Error()
+  } catch (e) {
+    for (let id of ids) await imageDelete(id).catch (() => {});
+    toast(t("photoFailed"))
+  }
+}
+
+async function showPhoto(id) {
+  let b = await imageGet(id);
+  if (!b) return toast(t("photoFailed"));
+  let u = URL.createObjectURL(b);
+  await modalOpen('<img class="viewer" src="' + u + '" alt="' + t("photos") + '"><div class="actions"><button data-modal="cancel">'
+  + t("close") + '</button></div>');
+  URL.revokeObjectURL(u)
+}
+
+// ============================================================
+// 11｜資料建立、購買紀錄與庫存扣除
+// ============================================================
+function makeProject(name) {
+  let s = {
+    id: uid(),
+    name: t("initialSegment"),
+    rows: 0,
+    target: null,
+    done: false
+  };
+  return {
+    id: uid(),
+    name,
+    done: false,
+    info: {
+      start: today()
+    },
+    segments: [s],
+    active: s.id,
+    targetMode: "none",
+    target: null,
+    tools: [],
+    yarn: [],
+    costs: [],
+    custom: [],
+    notes: [],
+    photos: [],
+    cover: null
+  }
+}
+
+function makeYarn(v) {
+  return {
+    id: uid(),
+    ...v,
+    colors: [],
+    photos: [],
+    custom: [],
+    cover: null
+  }
+}
+
+function makeColor(v) {
+  return {
+    id: uid(),
+    ...v,
+    stock: null,
+    history: [],
+    purchases: [],
+    photos: [],
+    custom: [],
+    cover: null
+  }
+}
+
+function findColor(id) {
+  for (let y of D.yarns) {
+    let c = y.colors.find(c => c.id === id);
+    if (c) return {
+      y,
+      c
+    }
+  }
+  return null
+}
+const purchaseFields = () => [F("date", t("purchaseDate"), "date", {
+  default: today()
+}), F("store", t("store")), F("unit", t("unit"), "select", {
+  options: [["b", t("balls")], ["g", t("gram")]]
+}), F("qty", t("purchaseQty"), "number", {
+  required: true,
+  min: .0001
+}), F("price", t("unitPrice"), "number"), F("currency", t("currency"), "select", {
+  options: ["TWD", "JPY", "USD", "EUR", "GBP", "KRW", "CNY", "HKD", "AUD", "CAD", "SGD", "THB", "CHF", "NZD"].map(c => [c, c])
+}), F("auto", t("autoTotal"), "checkbox", {
+  default: true
+}), F("total", t("purchaseTotal"), "number"), F("note", t("note"), "textarea"), F("sync", t("syncStock"), "checkbox", {
+  default: true
+})];
+
+function purchaseCalculated(v, y, c) {
+  return v.price === null || v.price === "" || v.qty === null || v.qty === "" ? null: v.unit === "b" ? rounded(Number(v.qty) * Number(v.price)): weight(y, c) ? rounded(Number(v.qty) / weight(y, c) * Number(v.price)): null
+}
+
+async function purchaseForm(existing) {
+  let y = Y(), c = C();
+  let fields = purchaseFields();
+  if (existing) fields[fields.length - 1].label = t("purchaseEditStock");
+  let v = await form(existing ? t("edit"): t("addPurchase"), fields, existing ? {
+    ...existing,
+    sync: !!existing.added
+  }: {
+    date: today(),
+    unit: "b",
+    currency: "TWD",
+    auto: true,
+    sync: true
+  }, {
+    setup: f => {
+      let calc = () => {
+        let e = f.elements;
+        if (e.auto.checked) {
+          let val = purchaseCalculated({
+            unit: e.unit.value,
+            qty: e.qty.value,
+            price: e.price.value
+          }, y, c);
+          e.total.value = val ?? "";
+          e.total.readOnly = val !== null
+        } else e.total.readOnly = false
+      };
+      ["auto", "unit", "qty", "price"].forEach(k => f.elements[k].addEventListener("input", calc));
+      calc()
+    },
+    validate: v => v.qty <= 0 ? t("invalid"): null
+  });
+  if (!v) return;
+  let result = v.auto ? purchaseCalculated(v, y, c): null;
+  if (result !== null) v.total = result;
+  let ok = change(() => {
+    let added = existing?.added || null;
+    const id = existing?.id || uid();
+    if (v.sync) {
+      if (added) {
+        let old = convertDelta(y, c, added.qty, added.unit), next = convertDelta(y, c, v.qty, v.unit);
+        if (old.unit === next.unit) {
+          let delta = rounded(next.qty - old.qty);
+          if (delta) adjustStock(y, c, delta, next.unit, t("edit") + " " + t("purchaseHistory"), id)
+        } else {
+          adjustStock(y, c, - old.qty, old.unit, t("edit") + " " + t("purchaseHistory"), id);
+          adjustStock(y, c, next.qty, next.unit, t("edit") + " " + t("purchaseHistory"), id)
+        }
+      } else adjustStock(y, c, v.qty, v.unit, t("purchaseHistory"), id);
+      let conv = convertDelta(y, c, v.qty, v.unit);
+      added = conv
+    } else if (existing?.added) added = existing.added;
+    let record = {
+      ...v,
+      id,
+      added
+    };
+    if (existing) Object.assign(existing, record);
+    else c.purchases.unshift(record)
+  });
+  if (!ok) return
+}
+
+async function stockForm(op) {
+  let y = Y(), c = C();
+  let v = await form(t(op === "add" ? "stockAdd": op === "remove" ? "stockRemove": "stockAdjust"), [F("unit", t("unit"), "select", {
+    options: [["b", t("balls")], ["g", t("gram")]]
+  }), F("qty", t("quantity"), "number", {
+    required: true,
+    min: op === "adjust" ? 0: .0001
+  }), F("reason", t("reason"), "textarea")], {
+    unit: weight(y, c) ? "g": "b"
+  }, {
+    intro: stockText(y, c)
+  });
+  if (v) change(() => adjustStock(y, c, op === "remove" ? - v.qty: v.qty, v.unit, v.reason || t(op === "add" ? "stockAdd": op === "remove" ? "stockRemove": "stockAdjust"), "", op === "adjust"))
+}
+
+function usageAmount(u, y, c) {
+  let w = weight(y, c);
+  if (u.weightUsed !== null && u.weightUsed !== undefined && u.weightUsed !== "") return {
+    qty: u.weightUsed,
+    unit: "g"
+  };
+  if (u.ballsUsed !== null && u.ballsUsed !== undefined && u.ballsUsed !== "") return w ? {
+    qty: u.ballsUsed * w,
+    unit: "g"
+  }: {
+    qty: u.ballsUsed,
+    unit: "b"
+  };
+  return null
+}
+
+function getDeduct(p, u, y, c) {
+  let old = D.deductions[p.id + ":" + u.id];
+  let usage = usageAmount(u, y, c);
+  if (!usage) return null;
+  let a = convertDelta(y, c, usage.qty, usage.unit), b = old ? convertDelta(y, c, old.qty, old.unit): {
+    qty: 0,
+    unit: a.unit
+  };
+  if (old && old.sourceId !== c.id || a.unit !== b.unit) return null;
+  return {
+    qty: rounded(a.qty - b.qty),
+    unit: a.unit,
+    usage: a,
+    old: b
+  }
+}
+
+async function completeProject(mark = true) {
+  let p = P();
+  let rows = p.yarn.flatMap(u => {
+    let f = findColor(u.sourceId);
+    if (!f) return [];
+    let d = getDeduct(p, u, f.y, f.c);
+    return d && d.qty !== 0 ?[{
+      u,
+      ...f,
+      d
+    }]: []
+  });
+  let choices = rows.map((r, i) => '<label class="check card"><input type="checkbox" name="d' + i + '" checked><span class="grow wrap">'
+  + esc(r.u.name + " · " + (r.u.color || "")) + '<br><small>' + t("used") + ' ' + fmt(r.d.usage.qty) + ' ' + (r.d.unit === "b" ? t("balls"): "g")
+  + ' · ' + t("previous") + ' ' + fmt(r.d.old.qty) + '<br>' + t("difference") + ' ' + fmt(r.d.qty) + ' ' + (r.d.unit === "b" ? t("balls"): "g")
+  + '<br>' + t("stock") + ': ' + esc(stockText(r.y, r.c)) + '</small></span></label>').join("");
+  let result = await form(mark ? t("done"): t("reviewStock"), mark ?[F("end", t("end"), "date", {
+    required: true,
+    default: today()
+  })]: [], {
+    end: p.info.end || today()
+  }, {
+    intro: rows.length ? t("deductInfo"): mark ? t("completeWarning"): t("noStockChange"),
+    extra: choices,
+    setup: f => {
+      f.addEventListener("submit", () => {
+        f._deduct = rows.map((_, i) => f.elements["d" + i].checked)
+      }, {
+        capture: true
+      })
+    },
+    validate: v => {
+      let f = $("#editor");
+      v.selected = rows.map((_, i) => f.elements["d" + i].checked);
+      return null
+    }
+  });
+  if (!result) return;
+  change(() => {
+    rows.forEach((r, i) => {
+      if (!result.selected[i]) return;
+      adjustStock(r.y, r.c, - r.d.qty, r.d.unit, p.name, p.id);
+      D.deductions[p.id + ":" + r.u.id] = {
+        sourceId: r.c.id,
+        qty: r.d.usage.qty,
+        unit: r.d.unit
+      }
+    });
+    if (mark) {
+      p.done = true;
+      p.info.end = result.end
+    }
+  })
+}
+
+// ============================================================
+// 12｜作品、備註與材料編輯操作
+// ============================================================
+async function addProjectRecord(group) {
+  let p = P(), fields = group === "tools" ? projectToolFields(): group === "yarn" ? projectYarnFields(): group === "costs" ? costFields(): customFields(), v = {}, sourceId = null, snapshot = null;
+  if (group === "tools" || group === "yarn") {
+    let mode = await choose(t(group === "tools" ? "addTool": "addYarn"), [{
+      label: t("manual"),
+      id: "manual"
+    }, {
+      label: t("fromStash"),
+      id: "stash"
+    }]);
+    if (!mode) return;
+    if (mode.id === "stash") {
+      if (group === "tools") {
+        let x = await choose(t("selectTool"), D.tools.map(o => ({
+          label: o.name,
+          sub: [o.spec, o.brand, o.length].filter(Boolean).join(" · "),
+          o
+        })));
+        if (!x) return;
+        let o = x.o;
+        v = {
+          name: o.name,
+          spec: o.spec,
+          brand: o.brand
+        };
+        sourceId = o.id;
+        snapshot = {
+          category: o.category,
+          length: o.length
+        }
+      } else {
+        let x = await choose(t("selectYarn"), D.yarns.flatMap(y => y.colors.map(c => ({
+          label: y.name + " · " + colorLabel(c),
+          sub: stockText(y, c),
+          y,
+          c
+        }))));
+        if (!x) return;
+        let {
+          y,
+          c
+        } = x;
+        v = {
+          name: y.name,
+          brand: y.brand,
+          color: colorLabel(c),
+          gramsPer: weight(y, c),
+          metersPer: meters(y, c)
+        };
+        sourceId = c.id;
+        snapshot = {
+          yarnId: y.id,
+          fiber: y.fiber
+        }
+      }
+    }
+  }
+  let input = await form(t(({
+    tools: "addTool",
+    yarn: "addYarn",
+    costs: "addCost",
+    custom: "addField"
+  })[group]), fields, v);
+  if (input) change(() => p[group].push({
+    id: uid(),
+    ...input,
+    ...(sourceId ? {
+      sourceId,
+      snapshot
+    }: {})
+  }))
+}
+
+async function costFromPurchase() {
+  let p = P(), items = p.yarn.flatMap(u => {
+    let f = findColor(u.sourceId);
+    return f ? f.c.purchases.map(r => ({
+      label: u.name + " · " + colorLabel(f.c),
+      sub: [r.store, r.date, r.currency + " " + (r.price !== null ? fmt(r.price) + "/" + t("balls"): fmt(r.total || 0))].filter(Boolean).join(" · "),
+      u,
+      r
+    })): []
+  });
+  let pick = await choose(t("selectPurchase"), items, t("costNote"));
+  if (!pick) return;
+  let {
+    u,
+    r
+  } = pick;
+  let cost = r.currency === "TWD" ? (r.price !== null && r.price !== undefined ? r.price: r.total): null;
+  let val = await form(t("addCost"), costFields(), {
+    name: u.name,
+    amount: cost,
+    note: [r.store, r.date, r.currency + (r.price !== null ? " " + r.price + "/" + t("balls"): " " + r.total)].filter(Boolean).join(" · ")
+  }, {
+    intro: t("costNote")
+  });
+  if (val) change(() => p.costs.push({
+    id: uid(),
+    ...val,
+    purchaseSource: r.id
+  }))
+}
+
+async function editRecord(group, id) {
+  let p = P(), o = p[group].find(x => x.id === id);
+  if (!o) return;
+  let op = await choose(t("more"), [{
+    label: t("edit"),
+    id: "edit"
+  }, {
+    label: t("delete"),
+    id: "delete"
+  }]);
+  if (!op) return;
+  if (op.id === "edit") {
+    let f = group === "tools" ? projectToolFields(): group === "yarn" ? projectYarnFields(): group === "costs" ? costFields(): customFields();
+    let v = await form(t("edit"), f, o);
+    if (v) change(() => Object.assign(o, v))
+  } else if (await ask(t("delete"), group === "yarn" && D.deductions[p.id + ":" + id] ? t("deleteUsage"): t("confirmDelete"))) {
+    change(() => p[group] = p[group].filter(x => x.id !== id))
+  }
+}
+
+async function noteForm(n) {
+  let p = P(), v = await form(n ? t("edit"): t("addNote"), [F("title", t("title")), F("content", t("content"), "textarea")], n || {});
+  if (v) {
+    if (n) change(() => Object.assign(n, v));
+    else change(() => p.notes.push({
+      id: uid(),
+      ...v,
+      photos: [],
+      cover: null
+    }))
+  }
+}
+
+async function editCustom(group, id) {
+  let o = group === "yarn" ? Y(): group === "color" ? C(): T();
+  let item = o.custom?.find(x => x.id === id);
+  if (item) {
+    let a = await choose(t("more"), [{
+      label: t("edit"),
+      id: "e"
+    }, {
+      label: t("delete"),
+      id: "d"
+    }]);
+    if (!a) return;
+    if (a.id === "d") {
+      if (await ask(t("delete"), t("confirmDelete"))) change(() => o.custom = o.custom.filter(x => x.id !== id));
+      return
+    }
+  }
+  let v = await form(t("custom"), customFields(), item || {});
+  if (v) change(() => {
+    if (item) Object.assign(item, v);
+    else(o.custom ??=[]).push({
+      id: uid(),
+      ...v
+    })
+  })
+}
+
+async function projectMenu() {
+  let p = P(), op = await choose(t("more"), [{
+    label: t("edit") + " " + t("projectName"),
+    id: "name"
+  }, {
+    label: t("overallTarget"),
+    id: "target"
+  }, {
+    label: p.done ? t("undoDone"): t("done"),
+    id: "done"
+  }, {
+    label: t("reviewStock"),
+    id: "stock"
+  }, {
+    label: t("delete"),
+    id: "delete"
+  }]);
+  if (!op) return;
+  if (op.id === "name") return act("renameProject");
+  if (op.id === "target") return act("overallTarget");
+  if (op.id === "done") return act(p.done ? "reopenProject": "completeProject");
+  if (op.id === "stock") return completeProject(false);
+  if (await ask(t("delete"), t("confirmDelete"))) {
+    if (change(() => D.projects = D.projects.filter(x => x.id !== p.id), false)) {
+      await cleanupImages();
+      back()
+    }
+  }
+}
+
+async function segmentMenu(id) {
+  let p = P(), s = p.segments.find(x => x.id === id);
+  let op = await choose(t("more"), [{
+    label: t("edit"),
+    id: "e"
+  }, {
+    label: t(s.done ? "undoDone": "done"),
+    id: "done"
+  }, {
+    label: t("reset"),
+    id: "reset"
+  }, ...(p.segments.length > 1 ?[{
+    label: t("delete"),
+    id: "del"
+  }]: [])]);
+  if (!op) return;
+  if (op.id === "e") return act("editSegment:" + id);
+  if (op.id === "done") return act("toggleSegment:" + id);
+  if (op.id === "reset" && await ask(t("reset"), t("confirmReset"))) change(() => {
+    s.rows = 0;
+    s.done = false
+  });
+  if (op.id === "del" && await ask(t("delete"), t("confirmDelete"))) change(() => {
+    p.segments = p.segments.filter(x => x.id !== id);
+    if (p.active === id) p.active = p.segments[0].id
+  })
+}
+
+async function materialMenu(kind) {
+  let o = kind === "yarn" ? Y(): kind === "color" ? C(): T();
+  let op = await choose(t("more"), [{
+    label: t("edit"),
+    id: "e"
+  }, {
+    label: t("delete"),
+    id: "d"
+  }]);
+  if (!op) return;
+  if (op.id === "e") {
+    let v = await form(t("edit"), kind === "yarn" ? yarnFields(): kind === "color" ? colorFields(): toolFields(), o);
+    if (v) change(() => {
+      if (kind === "yarn") {
+        for (let c of o.colors) {
+          let w = weight(o, c);
+          if (w && c.stock?.b) {
+            c.stock.g = rounded(c.stock.g + c.stock.b * w);
+            c.stock.b = 0
+          }
+        }
+      } else if (kind === "color") {
+        let w = weight(Y(), o);
+        if (w && o.stock?.b) {
+          o.stock.g = rounded(o.stock.g + o.stock.b * w);
+          o.stock.b = 0
+        }
+      }
+      Object.assign(o, v)
+    })
+  } else if (await ask(t("delete"), t(kind === "yarn" ? "deleteAllYarn": "confirmDelete"))) {
+    let ok = change(() => {
+      if (kind === "yarn") D.yarns = D.yarns.filter(x => x.id !== o.id);
+      else if (kind === "color") Y().colors = Y().colors.filter(x => x.id !== o.id);
+      else D.tools = D.tools.filter(x => x.id !== o.id)
+    }, false);
+    if (ok) {
+      await cleanupImages();
+      back()
+    }
+  }
+}
+
+// ============================================================
+// 13｜防止螢幕休眠
+// ============================================================
+let wakeWarned = false;
+
+async function syncWake() {
+  let want = route.page === "project" && !P()?.done && D.settings.awake && document.visibilityState === "visible";
+  if (!want) {
+    if (lock) {
+      let l = lock;
+      lock = null;
+      await l.release().catch (() => {})
+    }
+    return
+  }
+  if (lock) return;
+  if (!navigator.wakeLock) {
+    if (!wakeWarned) {
+      wakeWarned = true;
+      toast(t("awakeUnsupported"))
+    }
+    return
+  }
+  try {
+    let l = await navigator.wakeLock.request("screen");
+    if (route.page !== "project" || !D.settings.awake) {
+      await l.release();
+      return
+    }
+    lock = l;
+    l.addEventListener("release", () => {
+      if (lock === l) lock = null
+    })
+  } catch (e) {
+    if (!wakeWarned) {
+      wakeWarned = true;
+      toast(t("awakeUnsupported"))
+    }
+  }
+}
+document.addEventListener("visibilitychange", syncWake);
+
+// ============================================================
+// 14｜拖曳與鍵盤排序
+// ============================================================
+function reorderList(type, ids) {
+  return change(() => {
+    let list, filter;
+    if (type === "projectOpen" || type === "projectDone") {
+      list = D.projects;
+      filter = x => x.done === (type === "projectDone")
+    } else if (type === "segments") {
+      list = P().segments;
+      filter = () => true
+    } else if (type === "yarns") {
+      list = D.yarns;
+      filter = () => true
+    } else if (type === "categories") {
+      list = D.categories;
+      filter = () => true;
+      if (ids.length !== list.length || new Set(ids).size !== list.length || ids.some(id => !list.some(c => c.id === id))) throw Error("Invalid category order")
+    } else if (type.startsWith("tools:")) {
+      list = D.tools;
+      filter = x => x.category === type.split(":")[1]
+    } else return;
+    let sorted = ids.map(id => list.find(x => x.id === id));
+    let i = 0;
+    let next = list.map(x => filter(x) ? sorted[i++] || x: x);
+    list.splice(0, list.length, ...next)
+  })
+}
+
+function wireDrag() {
+  document.querySelectorAll("[data-sort]").forEach(list => {
+    list.querySelectorAll(":scope > [data-id] > [data-grip], :scope > [data-id] > .row > [data-grip]").forEach(g => {
+      g.tabIndex = 0;
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", t("sort"));
+      g.onkeydown = e => {
+        if (!["ArrowUp", "ArrowDown"].includes(e.key)) return;
+        e.preventDefault();
+        let item = g.closest("[data-id]"), a = [...list.children].filter(x => x.dataset.id), i = a.indexOf(item), j = i
+        + (e.key === "ArrowUp" ? - 1: 1);
+        if (j >= 0 && j < a.length) {
+          [a[i], a[j]] = [a[j], a[i]];
+          if (reorderList(list.dataset.sort, a.map(x => x.dataset.id)) && list.dataset.sort === "categories") {
+            a.forEach(x => list.append(x));
+            g.focus()
+          }
+        }
+      };
+      g.onpointerdown = e => {
+        if (e.button !== 0) return;
+        let item = g.closest("[data-id]"), start = e.clientY, moved = false;
+        g.setPointerCapture(e.pointerId);
+        g.onpointermove = ev => {
+          if (Math.abs(ev.clientY - start) > 6) moved = true;
+          if (!moved) return;
+          item.classList.add("dragging");
+          let other = [...list.children].find(x => x !== item && x.dataset.id && ev.clientY >= x.getBoundingClientRect().top && ev.clientY <= x.getBoundingClientRect().bottom);
+          if (other) {
+            let r = other.getBoundingClientRect();
+            list.insertBefore(item, ev.clientY < r.top + r.height / 2 ? other: other.nextElementSibling);
+            if (list.dataset.sort === "categories") g.setPointerCapture(ev.pointerId)
+          }
+          let panel = list.closest("dialog");
+          if (panel) {
+            let bounds = panel.getBoundingClientRect();
+            if (ev.clientY > bounds.bottom - 55) panel.scrollBy(0, 8);
+            if (ev.clientY < bounds.top + 55) panel.scrollBy(0, - 8)
+          } else {
+            if (ev.clientY > innerHeight - 70) window.scrollBy(0, 8);
+            if (ev.clientY < 70) window.scrollBy(0, - 8)
+          }
+        };
+        let end = () => {
+          g.onpointermove = null;
+          g.onpointerup = null;
+          g.onpointercancel = null;
+          item.classList.remove("dragging");
+          if (moved && !reorderList(list.dataset.sort, [...list.children].filter(x => x.dataset.id).map(x => x.dataset.id)) && list.dataset.sort === "categories") {
+            D.categories.forEach(c => {
+              let row = [...list.children].find(x => x.dataset.id === c.id);
+              if (row) list.append(row)
+            })
+          }
+        };
+        g.onpointerup = end;
+        g.onpointercancel = end
+      }
+    })
+  })
+}
+
+// ============================================================
+// 15｜工具分類管理
+// ============================================================
+// Categories share stable IDs with tools; never edit historical project snapshots.
+function categoryNameTaken(name, exceptId) {
+  const normalized = String(name).trim().normalize("NFKC").toLowerCase();
+  return D.categories.some(c => c.id !== exceptId && (c.builtin ? (dict[c.id] ||[c.id]): [c.name]).some(n => String(n).trim().normalize("NFKC").toLowerCase() === normalized));
+}
+
+function removeCategory(id) {
+  const c = D.categories.find(x => x.id === id);
+  if (!c || c.builtin) return false;
+  return change(() => {
+    if (!D.categories.some(x => x.id === "other")) D.categories.push({
+      id: "other",
+      builtin: true
+    });
+    D.tools.forEach(x => {
+      if (x.category === id) x.category = "other"
+    });
+    D.categories = D.categories.filter(x => x.id !== id);
+  });
+}
+
+async function manageCategories() {
+  while (true) {
+    const entries = [...D.categories];
+    const rows = entries.map((c, i) => {
+      const count = D.tools.filter(x => x.category === c.id).length;
+      const content = '<span class="grow wrap"><strong>' + esc(catName(c.id)) + '</strong><br><small>' + esc((c.builtin ? t("builtinCategory")
+      + " · ": "") + t("tools") + " × " + count) + '</small></span>';
+      return '<div class="item" data-id="' + esc(c.id) + '"><span class="grip" data-grip>⋮⋮</span>'
+      + (c.builtin ? content: '<button type="button" class="open" data-choice="' + i + '">' + content + '<span>›</span></button>')
+      + '</div>';
+    }).join("");
+    const result = modalOpen('<h2>' + t("manageCategories") + '</h2><p class="muted">' + t("categoryHint") + '</p>'
+    + '<div class="list" data-sort="categories">' + rows + '</div>'
+    + '<div class="stack" style="margin-top:14px"><button type="button" class="add" data-choice="-1">＋ ' + t("addCategory")
+    + '</button>'
+    + '<button type="button" data-modal="cancel">' + t("close") + '</button></div>');
+    wireDrag();
+    const selection = await result;
+    if (typeof selection !== "number") return;
+    if (selection === - 1) {
+      const v = await form(t("addCategory"), [F("name", t("name"), "text", {
+        required: true
+      })], {}, {
+        validate: v => categoryNameTaken(v.name) ? t("duplicate"): null
+      });
+      if (v) change(() => D.categories.push({
+        id: uid(),
+        name: v.name
+      }));
+      continue;
+    }
+    const selected = entries[selection];
+    const c = selected && D.categories.find(x => x.id === selected.id);
+    if (!c || c.builtin) continue;
+    const op = await choose(catName(c.id), [{
+      label: t("editCategory"),
+      id: "edit"
+    }, {
+      label: t("deleteCategory"),
+      id: "delete"
+    }]);
+    if (op?.id === "edit") {
+      const v = await form(t("editCategory"), [F("name", t("name"), "text", {
+        required: true
+      })], c, {
+        validate: v => categoryNameTaken(v.name, c.id) ? t("duplicate"): null
+      });
+      if (v) change(() => {
+        c.name = v.name
+      });
+    }
+    if (op?.id === "delete" && await ask(t("deleteCategory"), t("categoryDeleteMove"), t("delete"))) removeCategory(c.id);
+  }
+}
+
+// ============================================================
+// 16｜按鈕操作與事件處理
+// ============================================================
+async function act(action) {
+  let[a, ...args] = action.split(":"), p = P(), id = args[0];
+  switch (a) {
+    case "root":
+      root(id);
+      break;
+    case "back":
+      back();
+      break;
+    case "toggleCompleted":
+      showCompleted = !showCompleted;
+      render();
+      break;
+    case "newProject":
+      {
+        let v = await form(t("addProject"), [F("name", t("projectName"), "text", {
+          required: true
+        })]);
+        if (v) {
+          let p = makeProject(v.name);
+          if (change(() => D.projects.push(p), false)) detail("project", {
+            pid: p.id
+          })
+        }
+        break
+      }
+    case "openProject":
+      detail("project", {
+        pid: id
+      });
+      break;
+    case "renameProject":
+      {
+        let v = await form(t("edit"), [F("name", t("projectName"), "text", {
+          required: true
+        })], p);
+        if (v) change(() => p.name = v.name);
+        break
+      }
+    case "projectMenu":
+      await projectMenu();
+      break;
+    case "projectInfo":
+      openSections = new Set(["general"]);
+      detail("info", {
+        pid: p.id
+      });
+      break;
+    case "projectNotes":
+      detail("notes", {
+        pid: p.id
+      });
+      break;
+    case "count":
+      {
+        let s = p.segments.find(s => s.id === p.active) || p.segments[0];
+        if (!p.done) change(() => s.rows = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, s.rows + Number(id))));
+        break
+      }
+    case "newSegment":
+      {
+        let s = {
+          id: uid(),
+          name: t("segment") + " " + (p.segments.length + 1),
+          rows: 0,
+          target: null,
+          done: false
+        };
+        change(() => {
+          p.segments.push(s);
+          p.active = s.id
+        });
+        break
+      }
+    case "selectSegment":
+      change(() => p.active = id);
+      break;
+    case "toggleSegment":
+      change(() => {
+        let s = p.segments.find(s => s.id === id);
+        s.done = !s.done
+      });
+      break;
+    case "editSegment":
+      {
+        let s = p.segments.find(s => s.id === id), v = await segmentEdit(p, s);
+        if (v) change(() => Object.assign(s, v));
+        break
+      }
+    case "segmentMenu":
+      await segmentMenu(id);
+      break;
+    case "overallTarget":
+      {
+        let v = await form(t("overallTarget"), [F("targetMode", t("overallTarget"), "select", {
+          options: [["none", t("noTarget")], ["manual", t("manualTarget")], ["auto", t("autoTarget")]]
+        }), F("target", t("target"), "number", {
+          min: 1,
+          step: 1
+        })], p, {
+          validate: v => v.targetMode === "manual" && !v.target ? t("invalid"): null
+        });
+        if (v) change(() => Object.assign(p, v));
+        break
+      }
+    case "wakeToggle":
+      change(() => D.settings.awake = !D.settings.awake);
+      break;
+    case "completeProject":
+      await completeProject();
+      break;
+    case "reopenProject":
+      if (await ask(t("undoDone"), t("clearDate"))) change(() => {
+        p.done = false;
+        p.info.end = ""
+      });
+      break;
+    case "toggleCounts":
+      countsOpen = !countsOpen;
+      render();
+      break;
+    case "editInfo":
+      {
+        let v = await form(t("general"), baseFields(), p.info);
+        if (v) change(() => {
+          if (!p.done) v.end = "";
+          else if (!v.end) v.end = p.info.end || today();
+          p.info = v
+        });
+        break
+      }
+    case "newRecord":
+      await addProjectRecord(id);
+      break;
+    case "recordMenu":
+      await editRecord(id, args[1]);
+      break;
+    case "costFromPurchase":
+      await costFromPurchase();
+      break;
+    case "newNote":
+      await noteForm();
+      break;
+    case "noteMenu":
+      {
+        let n = p.notes.find(x => x.id === id), v = await choose(t("more"), [{
+          label: t("edit"),
+          id: "e"
+        }, {
+          label: t("delete"),
+          id: "d"
+        }]);
+        if (v?.id === "e") await noteForm(n);
+        if (v?.id === "d" && await ask(t("delete"), t("confirmDelete"))) {
+          if (change(() => p.notes = p.notes.filter(x => x.id !== id))) await cleanupImages()
+        }
+        break
+      }
+    case "stashTab":
+      stashTab = id;
+      render();
+      break;
+    case "stockFilter":
+      stockFilter = id;
+      render();
+      break;
+    case "toggleYarn":
+      openYarns.has(id) ? openYarns.delete (id): openYarns.add(id);
+      render();
+      break;
+    case "newYarn":
+      {
+        let v = await form(t("addYarn"), yarnFields());
+        if (v) {
+          let y = makeYarn(v);
+          if (change(() => D.yarns.push(y), false)) detail("yarn", {
+            yid: y.id
+          })
+        }
+        break
+      }
+    case "openYarn":
+      detail("yarn", {
+        yid: id
+      });
+      break;
+    case "newColor":
+      {
+        let y = D.yarns.find(x => x.id === id), v = await form(t("addColor"), colorFields(), {}, {
+          validate: v => y.colors.some(c => c.code === v.code && c.name === v.name) ? t("duplicate"): null
+        });
+        if (v) {
+          let c = makeColor(v);
+          if (change(() => y.colors.push(c), false)) detail("color", {
+            yid: y.id,
+            cid: c.id
+          })
+        }
+        break
+      }
+    case "openColor":
+      detail("color", {
+        yid: id,
+        cid: args[1]
+      });
+      break;
+    case "yarnMenu":
+      await materialMenu("yarn");
+      break;
+    case "colorMenu":
+      await materialMenu("color");
+      break;
+    case "toolMenu":
+      await materialMenu("tool");
+      break;
+    case "newTool":
+      {
+        let v = await form(t("addTool"), toolFields(), {
+          category: "hook",
+          qty: 1
+        });
+        if (v) {
+          let x = {
+            id: uid(),
+            ...v,
+            photos: [],
+            custom: [],
+            cover: null
+          };
+          if (change(() => D.tools.push(x), false)) detail("tool", {
+            tid: x.id
+          })
+        }
+        break
+      }
+    case "openTool":
+      detail("tool", {
+        tid: id
+      });
+      break;
+    case "manageCategories":
+      await manageCategories();
+      break;
+    case "customAdd":
+      await editCustom(id);
+      break;
+    case "customMenu":
+      await editCustom(id, args[1]);
+      break;
+    case "stock":
+      await stockForm(id);
+      break;
+    case "newPurchase":
+      await purchaseForm();
+      break;
+    case "purchaseMenu":
+      {
+        let c = C(), y = Y(), r = c.purchases.find(x => x.id === id), op = await choose(t("more"), [{
+          label: t("edit"),
+          id: "e"
+        }, {
+          label: t("delete"),
+          id: "d"
+        }]);
+        if (op?.id === "e") await purchaseForm(r);
+        if (op?.id === "d" && await ask(t("delete"), t("confirmDelete"))) {
+          let reverse = r.added && await ask(t("stock"), t("deletePurchaseStock"));
+          change(() => {
+            if (reverse) adjustStock(y, c, - r.added.qty, r.added.unit, t("delete") + " " + t("purchaseHistory"), r.id);
+            c.purchases = c.purchases.filter(x => x.id !== id)
+          })
+        }
+        break
+      }
+    case "addPhoto":
+      {
+        let o = imageOwner(args);
+        if (o) await addPhotos(o);
+        break
+      }
+    case "viewPhoto":
+      await showPhoto(id);
+      break;
+    case "coverPhoto":
+      {
+        let o = imageOwner(args), pic = args[0];
+        if (o) change(() => o.cover = pic);
+        break
+      }
+    case "movePhoto":
+      {
+        let o = imageOwner(args), pic = args[0], dir = Number(args[1]);
+        if (o) change(() => {
+          let i = o.photos.indexOf(pic), j = i + dir;
+          if (j >= 0 && j < o.photos.length)[o.photos[i], o.photos[j]] = [o.photos[j], o.photos[i]]
+        });
+        break
+      }
+    case "deletePhoto":
+      {
+        let o = imageOwner(args), pic = args[0];
+        if (o && await ask(t("delete"), t("confirmDelete"))) {
+          if (change(() => {
+            o.photos = o.photos.filter(x => x !== pic);
+            if (o.cover === pic) o.cover = o.photos[0] || null
+          })) await cleanupImages()
+        }
+        break
+      }
+    case "resetColors":
+      change(() => {
+        D.settings.bg = "#F5F0E7";
+        D.settings.fg = "#655044"
+      });
+      break;
+    case "export":
+      await exportBackup();
+      break;
+    case "import":
+      $("#backup-file").click();
+      break;
+    case "clear":
+      if (await ask(t("clear"), t("confirmClear1")) && await ask(t("clear"), t("confirmClear2"))) {
+        if (change(() => D = fresh())) await cleanupImages()
+      }
+      break;
+  }
+}
+document.addEventListener("click", async e => {
+  let b = e.target.closest("[data-action]");
+  if (b && !b.disabled) {
+    try {
+      await act(b.dataset.action)
+    } catch (err) {
+      console.error(err);
+      toast(t("failed"))
+    }
+  }
+});
+document.addEventListener("change", e => {
+  let el = e.target;
+  if (el.id === "lang") change(() => D.settings.lang = el.value);
+  if (el.id === "bg" || el.id === "fg") change(() => D.settings[el.id] = el.value);
+  if (el.id === "stash-sort") {
+    if (stashTab === "yarn") yarnSort = el.value;
+    else toolSort = el.value;
+    render()
+  }
+});
+document.addEventListener("input", e => {
+  let el = e.target;
+  if (el.id === "stash-search") {
+    if (stashTab === "yarn") yarnSearch = el.value;
+    else toolSearch = el.value;
+    let a = el.selectionStart;
+    render();
+    let n = $("#stash-search");
+    n?.focus();
+    n?.setSelectionRange(a, a)
+  }
+});
+document.addEventListener("toggle", e => {
+  let k = e.target.dataset?.section;
+  if (k) {
+    if (e.target.open) openSections.add(k);
+    else openSections.delete (k)
+  }
+}, true);
+
+// ============================================================
+// 17｜ZIP 備份、資料驗證與還原
+// ============================================================
 // Minimal ZIP writer/reader: standard uncompressed (STORE) entries, CRC32 verified.
 // No CDN or server dependency; exported files can be opened by ordinary ZIP tools.
-const enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
-const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
-function crc32(a){let c=0xffffffff;for(let x of a)c=crcTable[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0}
-function zipPack(entries){let chunks=[],centrals=[],offset=0,centralSize=0;for(let [name,bytes] of entries){let n=enc.encode(name),crc=crc32(bytes),len=bytes.length;if(len>0xffffffff||offset+len>0xffffffff)throw Error("ZIP too large");let h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,len,true);v.setUint32(22,len,true);v.setUint16(26,n.length,true);h.set(n,30);chunks.push(h,bytes);let c=new Uint8Array(46+n.length),d=new DataView(c.buffer);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,crc,true);d.setUint32(20,len,true);d.setUint32(24,len,true);d.setUint16(28,n.length,true);d.setUint32(42,offset,true);c.set(n,46);centrals.push(c);centralSize+=c.length;offset+=h.length+len}if(entries.size>65535)throw Error("Too many files");let e=new Uint8Array(22),d=new DataView(e.buffer);d.setUint32(0,0x06054b50,true);d.setUint16(8,entries.size,true);d.setUint16(10,entries.size,true);d.setUint32(12,centralSize,true);d.setUint32(16,offset,true);return new Blob([...chunks,...centrals,e],{type:"application/zip"})}
-function zipRead(buf){let a=new Uint8Array(buf),v=new DataView(buf),e=a.length-22;if(e<0||v.getUint32(e,true)!==0x06054b50||v.getUint16(e+20,true)!==0)throw Error("ZIP");let count=v.getUint16(e+10,true),start=v.getUint32(e+16,true),size=v.getUint32(e+12,true);if(v.getUint16(e+4,true)||v.getUint16(e+6,true)||v.getUint16(e+8,true)!==count||start+size!==e)throw Error("ZIP layout");let pos=start,entries=new Map(),ranges=[];for(let i=0;i<count;i++){if(pos+46>e||v.getUint32(pos,true)!==0x02014b50)throw Error("ZIP central");let flags=v.getUint16(pos+8,true),method=v.getUint16(pos+10,true),crc=v.getUint32(pos+16,true),len=v.getUint32(pos+20,true),plain=v.getUint32(pos+24,true),nl=v.getUint16(pos+28,true),xl=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),off=v.getUint32(pos+42,true);if(method!==0||len!==plain||(flags&~0x800)||pos+46+nl+xl+cl>e||off+30>start)throw Error("ZIP unsupported");let name=dec.decode(a.slice(pos+46,pos+46+nl));if(entries.has(name)||!/^(manifest\.json|data\.json|images\/[a-zA-Z0-9_-]+\.jpg)$/.test(name))throw Error("ZIP name");if(v.getUint32(off,true)!==0x04034b50||v.getUint16(off+8,true)!==0||v.getUint32(off+14,true)!==crc||v.getUint32(off+18,true)!==len||v.getUint32(off+22,true)!==len)throw Error("ZIP local");let n2=v.getUint16(off+26,true),x2=v.getUint16(off+28,true),s=off+30+n2+x2;if(s+len>start||dec.decode(a.slice(off+30,off+30+n2))!==name)throw Error("ZIP bounds");let bytes=a.slice(s,s+len);if(crc32(bytes)!==crc)throw Error("CRC");entries.set(name,bytes);ranges.push([off,s+len]);pos+=46+nl+xl+cl}if(pos!==e)throw Error("ZIP directory");ranges.sort((x,y)=>x[0]-y[0]);if(ranges.some((r,i)=>i&&r[0]<ranges[i-1][1]))throw Error("ZIP overlap");return entries}
-function validateData(data){const fail=()=>{throw Error("Invalid schema")};const obj=o=>o&&typeof o==="object"&&!Array.isArray(o),arr=Array.isArray,nn=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0,integer=n=>Number.isSafeInteger(n)&&n>=0,optNum=n=>n==null||nn(n),str=s=>typeof s==="string",ident=s=>str(s)&&/^[a-zA-Z0-9_-]+$/.test(s),ids=new Set();const id=o=>{if(!obj(o)||!ident(o.id)||ids.has(o.id))fail();ids.add(o.id)};const ph=o=>{if(!arr(o.photos)||o.photos.some(x=>!ident(x))||new Set(o.photos).size!==o.photos.length||(o.cover!=null&&!o.photos.includes(o.cover)))fail()};const custom=a=>{if(!arr(a))fail();a.forEach(x=>{id(x);if(!str(x.name)||!str(x.value))fail()})};if(!obj(data)||data.schemaVersion!==SCHEMA||!obj(data.settings)||!["zh","en"].includes(data.settings.lang)||!/^#[0-9a-f]{6}$/i.test(data.settings.bg)||!/^#[0-9a-f]{6}$/i.test(data.settings.fg)||typeof data.settings.awake!=="boolean"||!arr(data.projects)||!arr(data.yarns)||!arr(data.tools)||!arr(data.categories)||!obj(data.deductions))fail();
-for(let cat of data.categories){id(cat);if(!cat.builtin&&!str(cat.name))fail()}
-for(let p of data.projects){id(p);ph(p);if(!str(p.name)||typeof p.done!=="boolean"||!obj(p.info)||!["none","manual","auto"].includes(p.targetMode)||!optNum(p.target)||p.targetMode==="manual"&&!(p.target>0)||!arr(p.segments)||p.segments.length<1||!p.segments.some(s=>s.id===p.active))fail();for(let s of p.segments){id(s);if(!str(s.name)||!integer(s.rows)||!(s.target==null||integer(s.target))||typeof s.done!=="boolean")fail()}for(let k of ["yarn","tools","costs","notes"]){if(!arr(p[k]))fail();for(let r of p[k]){id(r);if(k==="notes"){if(!str(r.title)||!str(r.content))fail();ph(r)}else{if(!str(r.name))fail();if(k==="costs"&&!nn(r.amount))fail();if(k==="yarn"&&["gramsPer","metersPer","ballsUsed","weightUsed"].some(k=>!optNum(r[k])))fail();if(r.sourceId!=null&&!ident(r.sourceId))fail()}}}custom(p.custom)}
-for(let y of data.yarns){id(y);ph(y);custom(y.custom);if(!str(y.name)||!optNum(y.gramsPer)||!optNum(y.metersPer)||!arr(y.colors))fail();for(let c of y.colors){id(c);ph(c);custom(c.custom);if(!str(c.code)||!str(c.name)||!optNum(c.gramsPer)||!optNum(c.metersPer)||c.stock!==null&&(!obj(c.stock)||!nn(c.stock.g)||!nn(c.stock.b))||!arr(c.history)||!arr(c.purchases))fail();for(let r of c.purchases){id(r);if(!nn(r.qty)||!["g","b"].includes(r.unit)||!optNum(r.price)||!optNum(r.total)||!str(r.currency)||r.added!=null&&(!nn(r.added.qty)||!["b","g"].includes(r.added.unit)))fail()}for(let h of c.history){id(h);if(!str(h.date)||!Number.isFinite(h.delta)||!["g","b"].includes(h.unit)||!str(h.reason))fail()}}}
-for(let x of data.tools){id(x);ph(x);custom(x.custom);if(!str(x.name)||!integer(x.qty)||!optNum(x.price)||!data.categories.some(c=>c.id===x.category))fail()}
-for(let r of Object.values(data.deductions)){if(!obj(r)||!ident(r.sourceId)||!nn(r.qty)||!["b","g"].includes(r.unit))fail()}return data}
-async function backupBlob(){let data=clone(D),refs=imageRefs(data),entries=new Map();let manifest={format:"wip-backup",schemaVersion:SCHEMA,createdAt:new Date().toISOString(),images:[...refs]};entries.set("manifest.json",enc.encode(JSON.stringify(manifest)));entries.set("data.json",enc.encode(JSON.stringify(data)));for(let id of refs){let b=await imageGet(id);if(!b)throw Error("Missing image");entries.set("images/"+id+".jpg",new Uint8Array(await b.arrayBuffer()))}return zipPack(entries)}
-function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-async function exportBackup(){try{let blob=await backupBlob();download(blob,"wip-backup-"+today()+".zip");change(()=>D.settings.lastBackup=today());toast(t("backupDone"));return true}catch(e){toast(t("backupUnavailable"));return false}}
-async function readBackup(file){let entries=zipRead(await file.arrayBuffer());let m=JSON.parse(dec.decode(entries.get("manifest.json"))),data=validateData(JSON.parse(dec.decode(entries.get("data.json"))));if(m.format!=="wip-backup"||m.schemaVersion!==SCHEMA||!Array.isArray(m.images))throw Error("manifest");let refs=imageRefs(data);if(m.images.length!==refs.size||new Set(m.images).size!==refs.size||m.images.some(id=>!refs.has(id))||entries.size!==refs.size+2)throw Error("refs");let blobs=new Map();for(let id of refs){let bytes=entries.get("images/"+id+".jpg");if(!bytes||bytes.length<4||bytes[0]!==255||bytes[1]!==216||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw Error("image");blobs.set(id,new Blob([bytes],{type:"image/jpeg"}))}return {data,blobs}}
-async function restoreBackup(file){let v;try{v=await readBackup(file)}catch(e){toast(t("backupInvalid"));return}if(!await ask(t("import"),t("restore1")))return;try{let oldBackup=await backupBlob();download(oldBackup,"wip-before-restore-"+today()+".zip");if(!await ask(t("import"),t("restore2")))return;
- // Stage imported pictures under fresh IDs. Old images and records stay intact until the metadata commit.
- let map=new Map(),newIds=[];try{for(let [id,b] of v.blobs){let next=uid();await imagePut(next,b);map.set(id,next);newIds.push(next)}function remap(o){if(!o||typeof o!=="object")return;if(Array.isArray(o.photos)){o.photos=o.photos.map(id=>map.get(id));o.cover=o.cover?map.get(o.cover):null}Object.values(o).forEach(remap)}remap(v.data);validateData(v.data);localStorage.setItem(KEY,JSON.stringify(v.data));D=v.data;await cleanupImages();root("settings");toast(t("restoreDone"))}catch(e){await Promise.all(newIds.map(id=>imageDelete(id).catch(()=>{})));throw e}}catch(e){toast(t("backupUnavailable"))}}
-$("#backup-file").addEventListener("change",async e=>{let f=e.target.files[0];e.target.value="";if(f)await restoreBackup(f)});
+const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {
+  fatal: true
+});
+const crcTable = Uint32Array.from({
+  length: 256
+}, (_, i) => {
+  let c = i;
+  for (let j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^(c >>> 1): c >>> 1;
+  return c >>> 0
+});
+
+function crc32(a) {
+  let c = 0xffffffff;
+  for (let x of a) c = crcTable[(c ^ x) & 255] ^(c >>> 8);
+  return (c ^ 0xffffffff) >>> 0
+}
+
+function zipPack(entries) {
+  let chunks = [], centrals = [], offset = 0, centralSize = 0;
+  for (let[name, bytes] of entries) {
+    let n = enc.encode(name), crc = crc32(bytes), len = bytes.length;
+    if (len > 0xffffffff || offset + len > 0xffffffff) throw Error("ZIP too large");
+    let h = new Uint8Array(30 + n.length), v = new DataView(h.buffer);
+    v.setUint32(0, 0x04034b50, true);
+    v.setUint16(4, 20, true);
+    v.setUint16(6, 0x800, true);
+    v.setUint32(14, crc, true);
+    v.setUint32(18, len, true);
+    v.setUint32(22, len, true);
+    v.setUint16(26, n.length, true);
+    h.set(n, 30);
+    chunks.push(h, bytes);
+    let c = new Uint8Array(46 + n.length), d = new DataView(c.buffer);
+    d.setUint32(0, 0x02014b50, true);
+    d.setUint16(4, 20, true);
+    d.setUint16(6, 20, true);
+    d.setUint16(8, 0x800, true);
+    d.setUint32(16, crc, true);
+    d.setUint32(20, len, true);
+    d.setUint32(24, len, true);
+    d.setUint16(28, n.length, true);
+    d.setUint32(42, offset, true);
+    c.set(n, 46);
+    centrals.push(c);
+    centralSize += c.length;
+    offset += h.length + len
+  }
+  if (entries.size > 65535) throw Error("Too many files");
+  let e = new Uint8Array(22), d = new DataView(e.buffer);
+  d.setUint32(0, 0x06054b50, true);
+  d.setUint16(8, entries.size, true);
+  d.setUint16(10, entries.size, true);
+  d.setUint32(12, centralSize, true);
+  d.setUint32(16, offset, true);
+  return new Blob([...chunks, ...centrals, e], {
+    type: "application/zip"
+  })
+}
+
+function zipRead(buf) {
+  let a = new Uint8Array(buf), v = new DataView(buf), e = a.length - 22;
+  if (e < 0 || v.getUint32(e, true) !== 0x06054b50 || v.getUint16(e + 20, true) !== 0) throw Error("ZIP");
+  let count = v.getUint16(e + 10, true), start = v.getUint32(e + 16, true), size = v.getUint32(e + 12, true);
+  if (v.getUint16(e + 4, true) || v.getUint16(e + 6, true) || v.getUint16(e + 8, true) !== count || start + size !== e) throw Error("ZIP layout");
+  let pos = start, entries = new Map(), ranges = [];
+  for (let i = 0; i < count; i++) {
+    if (pos + 46 > e || v.getUint32(pos, true) !== 0x02014b50) throw Error("ZIP central");
+    let flags = v.getUint16(pos + 8, true), method = v.getUint16(pos + 10, true), crc = v.getUint32(pos + 16, true), len = v.getUint32(pos
+    + 20, true), plain = v.getUint32(pos + 24, true), nl = v.getUint16(pos + 28, true), xl = v.getUint16(pos + 30, true), cl = v.getUint16(pos
+    + 32, true), off = v.getUint32(pos + 42, true);
+    if (method !== 0 || len !== plain || (flags & ~0x800) || pos + 46 + nl + xl + cl > e || off + 30 > start) throw Error("ZIP unsupported");
+    let name = dec.decode(a.slice(pos + 46, pos + 46 + nl));
+    if (entries.has(name) || !/^(manifest\.json|data\.json|images\/[a-zA-Z0-9_-]+\.jpg)$/.test(name)) throw Error("ZIP name");
+    if (v.getUint32(off, true) !== 0x04034b50 || v.getUint16(off + 8, true) !== 0 || v.getUint32(off + 14, true) !== crc || v.getUint32(off
+    + 18, true) !== len || v.getUint32(off + 22, true) !== len) throw Error("ZIP local");
+    let n2 = v.getUint16(off + 26, true), x2 = v.getUint16(off + 28, true), s = off + 30 + n2 + x2;
+    if (s + len > start || dec.decode(a.slice(off + 30, off + 30 + n2)) !== name) throw Error("ZIP bounds");
+    let bytes = a.slice(s, s + len);
+    if (crc32(bytes) !== crc) throw Error("CRC");
+    entries.set(name, bytes);
+    ranges.push([off, s + len]);
+    pos += 46 + nl + xl + cl
+  }
+  if (pos !== e) throw Error("ZIP directory");
+  ranges.sort((x, y) => x[0] - y[0]);
+  if (ranges.some((r, i) => i && r[0] < ranges[i - 1][1])) throw Error("ZIP overlap");
+  return entries
+}
+
+function validateData(data) {
+  const fail = () => {
+    throw Error("Invalid schema")
+  };
+  const obj = o => o && typeof o === "object" && !Array.isArray(o), arr = Array.isArray, nn = n => typeof n === "number" && Number.isFinite(n) && n >= 0, integer = n => Number.isSafeInteger(n) && n >= 0, optNum = n => n == null || nn(n), str = s => typeof s === "string", ident = s => str(s) && /^[a-zA-Z0-9_-]+$/.test(s), ids = new Set();
+  const id = o => {
+    if (!obj(o) || !ident(o.id) || ids.has(o.id)) fail();
+    ids.add(o.id)
+  };
+  const ph = o => {
+    if (!arr(o.photos) || o.photos.some(x => !ident(x)) || new Set(o.photos).size !== o.photos.length || (o.cover != null && !o.photos.includes(o.cover))) fail()
+  };
+  const custom = a => {
+    if (!arr(a)) fail();
+    a.forEach(x => {
+      id(x);
+      if (!str(x.name) || !str(x.value)) fail()
+    })
+  };
+  if (!obj(data) || data.schemaVersion !== SCHEMA || !obj(data.settings) || !["zh", "en"].includes(data.settings.lang) || !/^#[0-9a-f]{6}$/i.test(data.settings.bg) || !/^#[0-9a-f]{6}$/i.test(data.settings.fg) || typeof data.settings.awake !== "boolean" || !arr(data.projects) || !arr(data.yarns) || !arr(data.tools) || !arr(data.categories) || !obj(data.deductions)) fail();
+  for (let cat of data.categories) {
+    id(cat);
+    if (!cat.builtin && !str(cat.name)) fail()
+  }
+  for (let p of data.projects) {
+    id(p);
+    ph(p);
+    if (!str(p.name) || typeof p.done !== "boolean" || !obj(p.info) || !["none", "manual", "auto"].includes(p.targetMode) || !optNum(p.target) || p.targetMode === "manual" && !(p.target > 0) || !arr(p.segments) || p.segments.length < 1 || !p.segments.some(s => s.id === p.active)) fail();
+    for (let s of p.segments) {
+      id(s);
+      if (!str(s.name) || !integer(s.rows) || !(s.target == null || integer(s.target)) || typeof s.done !== "boolean") fail()
+    }
+    for (let k of["yarn", "tools", "costs", "notes"]) {
+      if (!arr(p[k])) fail();
+      for (let r of p[k]) {
+        id(r);
+        if (k === "notes") {
+          if (!str(r.title) || !str(r.content)) fail();
+          ph(r)
+        } else {
+          if (!str(r.name)) fail();
+          if (k === "costs" && !nn(r.amount)) fail();
+          if (k === "yarn" &&["gramsPer", "metersPer", "ballsUsed", "weightUsed"].some(k => !optNum(r[k]))) fail();
+          if (r.sourceId != null && !ident(r.sourceId)) fail()
+        }
+      }
+    }
+    custom(p.custom)
+  }
+  for (let y of data.yarns) {
+    id(y);
+    ph(y);
+    custom(y.custom);
+    if (!str(y.name) || !optNum(y.gramsPer) || !optNum(y.metersPer) || !arr(y.colors)) fail();
+    for (let c of y.colors) {
+      id(c);
+      ph(c);
+      custom(c.custom);
+      if (!str(c.code) || !str(c.name) || !optNum(c.gramsPer) || !optNum(c.metersPer) || c.stock !== null && (!obj(c.stock) || !nn(c.stock.g) || !nn(c.stock.b)) || !arr(c.history) || !arr(c.purchases)) fail();
+      for (let r of c.purchases) {
+        id(r);
+        if (!nn(r.qty) || !["g", "b"].includes(r.unit) || !optNum(r.price) || !optNum(r.total) || !str(r.currency) || r.added != null && (!nn(r.added.qty) || !["b", "g"].includes(r.added.unit))) fail()
+      }
+      for (let h of c.history) {
+        id(h);
+        if (!str(h.date) || !Number.isFinite(h.delta) || !["g", "b"].includes(h.unit) || !str(h.reason)) fail()
+      }
+    }
+  }
+  for (let x of data.tools) {
+    id(x);
+    ph(x);
+    custom(x.custom);
+    if (!str(x.name) || !integer(x.qty) || !optNum(x.price) || !data.categories.some(c => c.id === x.category)) fail()
+  }
+  for (let r of Object.values(data.deductions)) {
+    if (!obj(r) || !ident(r.sourceId) || !nn(r.qty) || !["b", "g"].includes(r.unit)) fail()
+  }
+  return data
+}
+
+async function backupBlob() {
+  let data = clone(D), refs = imageRefs(data), entries = new Map();
+  let manifest = {
+    format: "wip-backup",
+    schemaVersion: SCHEMA,
+    createdAt: new Date().toISOString(),
+    images: [...refs]
+  };
+  entries.set("manifest.json", enc.encode(JSON.stringify(manifest)));
+  entries.set("data.json", enc.encode(JSON.stringify(data)));
+  for (let id of refs) {
+    let b = await imageGet(id);
+    if (!b) throw Error("Missing image");
+    entries.set("images/" + id + ".jpg", new Uint8Array(await b.arrayBuffer()))
+  }
+  return zipPack(entries)
+}
+
+function download(blob, name) {
+  let u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000)
+}
+
+async function exportBackup() {
+  try {
+    let blob = await backupBlob();
+    download(blob, "wip-backup-" + today() + ".zip");
+    change(() => D.settings.lastBackup = today());
+    toast(t("backupDone"));
+    return true
+  } catch (e) {
+    toast(t("backupUnavailable"));
+    return false
+  }
+}
+
+async function readBackup(file) {
+  let entries = zipRead(await file.arrayBuffer());
+  let m = JSON.parse(dec.decode(entries.get("manifest.json"))), data = validateData(JSON.parse(dec.decode(entries.get("data.json"))));
+  if (m.format !== "wip-backup" || m.schemaVersion !== SCHEMA || !Array.isArray(m.images)) throw Error("manifest");
+  let refs = imageRefs(data);
+  if (m.images.length !== refs.size || new Set(m.images).size !== refs.size || m.images.some(id => !refs.has(id)) || entries.size !== refs.size
+  + 2) throw Error("refs");
+  let blobs = new Map();
+  for (let id of refs) {
+    let bytes = entries.get("images/" + id + ".jpg");
+    if (!bytes || bytes.length < 4 || bytes[0] !== 255 || bytes[1] !== 216 || bytes[bytes.length - 2] !== 255 || bytes[bytes.length - 1] !== 217) throw Error("image");
+    blobs.set(id, new Blob([bytes], {
+      type: "image/jpeg"
+    }))
+  }
+  return {
+    data,
+    blobs
+  }
+}
+
+async function restoreBackup(file) {
+  let v;
+  try {
+    v = await readBackup(file)
+  } catch (e) {
+    toast(t("backupInvalid"));
+    return
+  }
+  if (!await ask(t("import"), t("restore1"))) return;
+  try {
+    let oldBackup = await backupBlob();
+    download(oldBackup, "wip-before-restore-" + today() + ".zip");
+    if (!await ask(t("import"), t("restore2"))) return;
+    // Stage imported pictures under fresh IDs. Old images and records stay intact until the metadata commit.
+    let map = new Map(), newIds = [];
+    try {
+      for (let[id, b] of v.blobs) {
+        let next = uid();
+        await imagePut(next, b);
+        map.set(id, next);
+        newIds.push(next)
+      }
+      function remap(o) {
+        if (!o || typeof o !== "object") return;
+        if (Array.isArray(o.photos)) {
+          o.photos = o.photos.map(id => map.get(id));
+          o.cover = o.cover ? map.get(o.cover): null
+        }
+        Object.values(o).forEach(remap)
+      }
+      remap(v.data);
+      validateData(v.data);
+      localStorage.setItem(KEY, JSON.stringify(v.data));
+      D = v.data;
+      await cleanupImages();
+      root("settings");
+      toast(t("restoreDone"))
+    } catch (e) {
+      await Promise.all(newIds.map(id => imageDelete(id).catch (() => {})));
+      throw e
+    }
+  } catch (e) {
+    toast(t("backupUnavailable"))
+  }
+}
+
+// ============================================================
+// 18｜備份檔案事件與程式啟動
+// ============================================================
+$("#backup-file").addEventListener("change", async e => {
+  let f = e.target.files[0];
+  e.target.value = "";
+  if (f) await restoreBackup(f)
+});
 render();
 </script>
 </body>
