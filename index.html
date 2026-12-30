@@ -403,7 +403,28 @@ label.check {
 
 .fields {
   display: grid;
-  gap: 12px
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.fields > label {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fields input:not([type=checkbox]):not([type=color]),
+.fields select,
+.fields textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+.fields input[type=date] {
+  -webkit-min-logical-width: 0;
 }
 
 .kv {
@@ -418,6 +439,10 @@ label.check {
 
 .kv:last-child {
   border: 0
+}
+
+.collapse[data-section="general"] .inside > .kv:last-of-type {
+  border-bottom: 0;
 }
 
 .kv span:last-child {
@@ -610,7 +635,8 @@ label.check {
 dialog {
   width: min(94vw,520px);
   max-height: 85dvh;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--bg);
@@ -1277,7 +1303,7 @@ function renderProject() {
   let s = p.segments.find(x => x.id === p.active) || p.segments[0], g = target(p), sum = total(p), title = '<button class="title-btn" data-action="renameProject">'
   + esc(p.name) + '</button>';
   let menu = btn("⋯", "projectMenu", "icon", 'aria-label="' + t("more") + '"');
-  let top = heading(title, menu) + '<div class="pair">' + btn("ⓘ " + t("info"), "projectInfo") + btn("▤ " + t("notes"), "projectNotes")
+  let top = heading(title, menu) + '<div class="pair">' + btn("ⓘ " + t("info"), "projectInfo") + btn("✎ " + t("notes"), "projectNotes")
   + '</div>';
   let totals = '<div class="total"><button class="plain" data-action="overallTarget"><small>' + t("totalRows")
   + '</small><strong>' + fmt(sum) + (g > 0 ? " / " + fmt(g): "") + '</strong>' + progress(sum, g) + '</button>'
@@ -1294,15 +1320,17 @@ function renderProject() {
   + '</strong><small>' + esc(p.info.start || "") + (p.info.start && p.info.end ? " — ": "") + esc(p.info.end || "")
   + '</small></div>' + gallery(p, "project", true) + totals + btn((countsOpen ? "⌃ ": "⌄ ") + t("viewCounts"), "toggleCounts", "add")
   + (countsOpen ? '<div style="margin-top:12px">' + segList + '</div>': "") + '<div class="line"></div>' + btn(t("undoDone"), "reopenProject", "add");
-  return top + totals + '<div class="counter"><div class="row" style="justify-content:center">' + btn("☀", "wakeToggle", "icon", 'aria-label="'
-  + t("awake") + '" title="' + t("awake") + '" aria-pressed="' + D.settings.awake + '" style="opacity:' + (D.settings.awake ? 1: .45)
-  + '"') + '<button class="plain" data-action="segmentMenu:' + s.id + '">' + esc(s.name) + '</button></div><button class="big-count" data-action="editSegment:'
+  return top + totals + '<div class="counter"><div class="row" style="justify-content:center">'
+  + '<button class="plain" data-action="segmentMenu:' + s.id + '">' + esc(s.name) + '</button></div><button class="big-count" data-action="editSegment:'
   + s.id + '" aria-label="' + t("currentRows") + '">' + fmt(s.rows) + '</button>' + (s.target ? '<div><small>'
   + t("target") + ': ' + fmt(s.target) + '</small>' + progress(s.rows, s.target) + '</div>': "") + '<div class="counter-controls">'
-  + btn("−1", "count:-1", "count-secondary") + btn("+1", "count:1", "count-plus") + btn("＋▤", "newSegment", "count-secondary", 'aria-label="'
-  + t("addSegment") + '" title="' + t("addSegment") + '"') + '</div><small>' + t("awake") + " " + (D.settings.awake ? "●": "○")
-  + '</small></div><div class="line"></div>' + (p.segments.length > 1 ? section(t("segments"), segList): "")
-  + '<div class="stack" style="margin-top:15px">' + btn(t("done"), "completeProject", "add") + '</div>'
+  + btn("−1", "count:-1", "count-secondary") + btn("+1", "count:1", "count-plus") + btn("✿", "newSegment", "count-secondary", 'aria-label="'
+  + t("addSegment") + '" title="' + t("addSegment") + '"') + '</div></div><div class="line"></div>' + (p.segments.length > 1 ? section(t("segments"), segList): "")
+  + '<div class="stack" style="margin-top:15px">'
+  + btn(t("done"), "completeProject", "add")
+  + btn(t("awake") + " " + (D.settings.awake ? "●" : "○"), "wakeToggle", "plain",
+    'aria-pressed="' + D.settings.awake + '" style="font-size:0.85rem;color:var(--muted);padding:4px 0;"')
+  + '</div>'
 }
 
 // ============================================================
@@ -2594,15 +2622,14 @@ async function act(action) {
       render();
       break;
     case "editInfo":
-      {
-        let v = await form(t("general"), baseFields(), p.info);
-        if (v) change(() => {
-          if (!p.done) v.end = "";
-          else if (!v.end) v.end = p.info.end || today();
-          p.info = v
-        });
-        break
-      }
+        {
+            let v = await form(t("general"), baseFields(), p.info);
+            if (v) change(() => {
+            if (p.done && !v.end) v.end = p.info.end || today();
+            p.info = v
+            });
+            break
+        }
     case "newRecord":
       await addProjectRecord(id);
       break;
