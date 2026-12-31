@@ -1145,7 +1145,7 @@ function kv(label, value, link = false) {
 
 function progress(r, g) {
   return g > 0 ? '<div class="progress"><i style="width:' + Math.min(r / g * 100, 100) + '%"></i></div><small>'
-  + fmt(r / g * 100) + '%</small>': ""
+  + fmt(Math.round(r / g * 100)) + '%</small>': ""
 }
 
 function thumb(ref, emoji = "🧶") {
