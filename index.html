@@ -424,7 +424,20 @@ label.check {
 }
 
 .fields input[type=date] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   -webkit-min-logical-width: 0;
+  height: 50px;
+}
+
+.fields input[type=date]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
 }
 
 .kv {
@@ -1324,7 +1337,7 @@ function renderProject() {
   + '<button class="plain" data-action="segmentMenu:' + s.id + '">' + esc(s.name) + '</button></div><button class="big-count" data-action="editSegment:'
   + s.id + '" aria-label="' + t("currentRows") + '">' + fmt(s.rows) + '</button>' + (s.target ? '<div><small>'
   + t("target") + ': ' + fmt(s.target) + '</small>' + progress(s.rows, s.target) + '</div>': "") + '<div class="counter-controls">'
-  + btn("−1", "count:-1", "count-secondary") + btn("+1", "count:1", "count-plus") + btn("✿", "newSegment", "count-secondary", 'aria-label="'
+  + btn("−1", "count:-1", "count-secondary") + btn("+1", "count:1", "count-plus") + btn("❀", "newSegment", "count-secondary", 'aria-label="'
   + t("addSegment") + '" title="' + t("addSegment") + '"') + '</div></div><div class="line"></div>' + (p.segments.length > 1 ? section(t("segments"), segList): "")
   + '<div class="stack" style="margin-top:15px">'
   + btn(t("done"), "completeProject", "add")
@@ -1395,11 +1408,26 @@ function renderInfo() {
 function renderNotes() {
   let p = P();
   if (!p) return heading(t("notes")) + blank();
-  return heading(t("notes"), btn("＋", "newNote", "icon", 'aria-label="' + t("addNote") + '"')) + '<h2 style="text-align:center">'
-  + esc(p.name) + '</h2><div class="list">' + (p.notes.map(n => '<article class="card"><div class="row spread"><h3 class="wrap">'
-  + esc(n.title || t("untitled")) + '</h3>' + btn("⋯", "noteMenu:" + n.id, "icon") + '</div><div class="note-content">'
-  + esc(n.content) + '</div>' + gallery(n, "note:" + n.id, true) + '</article>').join("") || blank()) + '</div><div style="margin-top:12px">'
-  + add(t("addNote"), "newNote") + '</div>'
+
+  return heading(
+    t("notes"),
+    btn("＋", "newNote", "icon", 'aria-label="' + t("addNote") + '"')
+  )
+  + '<h2 style="text-align:center">' + esc(p.name) + '</h2>'
+  + '<div class="list">'
+  + (p.notes.map(n => collapse(
+      "note-" + n.id,
+      n.title || t("untitled"),
+      '<div class="row" style="align-items:flex-start">'
+      + '<div class="note-content grow">' + esc(n.content) + '</div>'
+      + btn("⋯", "noteMenu:" + n.id, "icon")
+      + '</div>'
+      + gallery(n, "note:" + n.id, true)
+    )).join("") || blank())
+  + '</div>'
+  + '<div style="margin-top:12px">'
+  + add(t("addNote"), "newNote")
+  + '</div>';
 }
 
 // ============================================================
@@ -2549,6 +2577,7 @@ async function act(action) {
       });
       break;
     case "projectNotes":
+      openSections = new Set();
       detail("notes", {
         pid: p.id
       });
