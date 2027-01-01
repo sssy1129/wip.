@@ -11,6 +11,7 @@
 <!-- Replace this file with your own icon. -->
 <link rel="apple-touch-icon" href="wip.-icon.jpg">
 <link rel="icon" href="wip.-icon.jpg">
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 <!-- CSS｜介面樣式 -->
 <style>
 /* 01｜主題配色與字體 */
@@ -252,6 +253,15 @@ small {
 
 .dragging {
   opacity: .45
+}
+
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+.grip {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .line {
@@ -767,6 +777,52 @@ dialog .error {
     flex-basis: 85%
   }
 }
+/* 計數器動畫 */
+.count-jump {
+  animation: countJump .28s ease-out;
+}
+
+@keyframes countJump {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+}
+
+.count-plus {
+  position: relative;
+  overflow: visible;
+}
+
+.count-pop::after {
+  content: "+1";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  color: var(--fg);
+  font-size: 1.2rem;
+  pointer-events: none;
+  animation: countPop .6s ease-out forwards;
+}
+
+@keyframes countPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -35px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-jump {
+    animation: none;
+  }
+
+  .count-pop::after {
+    display: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -1185,6 +1241,7 @@ function modalClose(v) {
   const m = $("#modal");
   if (m.open) m.close();
   m.innerHTML = "";
+  cleanupSortables();
   let r = modalResolve;
   modalResolve = null;
   if (r) r(v)
@@ -2384,7 +2441,7 @@ function reorderList(type, ids) {
   })
 }
 
-function wireDrag() {
+function wirePointerDrag() {
   document.querySelectorAll("[data-sort]").forEach(list => {
     list.querySelectorAll(":scope > [data-id] > [data-grip], :scope > [data-id] > .row > [data-grip]").forEach(g => {
       g.tabIndex = 0;
@@ -2444,6 +2501,76 @@ function wireDrag() {
       }
     })
   })
+}
+
+const sortableLists = new Map();
+
+function cleanupSortables() {
+  for (const [list, instance] of sortableLists) {
+    if (!list.isConnected) {
+      instance.destroy();
+      sortableLists.delete(list);
+    }
+  }
+}
+
+function wireDrag() {
+  cleanupSortables();
+  wirePointerDrag();
+
+  if (typeof Sortable === "undefined") return;
+
+  document.querySelectorAll("[data-sort]").forEach(list => {
+    const handles = list.querySelectorAll(
+      ":scope > [data-id] > [data-grip], :scope > [data-id] > .row > [data-grip]"
+    );
+
+    if (!handles.length) return;
+
+    handles.forEach(g => g.onpointerdown = null);
+
+    if (sortableLists.has(list)) return;
+
+    const ids = () => [...list.children]
+      .filter(item => item.dataset.id)
+      .map(item => item.dataset.id);
+
+    let oldIds = ids();
+
+    const instance = new Sortable(list, {
+      animation: 150,
+      ghostClass: "sortable-ghost",
+      draggable: ">[data-id]",
+      handle: "[data-grip]",
+      forceFallback: true,
+      fallbackOnBody: false,
+      fallbackTolerance: 4,
+      scroll: true,
+      bubbleScroll: true,
+
+      onChoose: function () {
+        oldIds = ids();
+      },
+
+      onEnd: function () {
+        const previous = [...oldIds];
+
+        setTimeout(() => {
+          if (!list.isConnected) return;
+
+          const next = ids();
+
+          if (next.join("|") === previous.join("|")) return;
+
+          if (!reorderList(list.dataset.sort, next) && list.isConnected) {
+            instance.sort(previous, true);
+          }
+        }, 0);
+      }
+    });
+
+    sortableLists.set(list, instance);
+  });
 }
 
 // ============================================================
@@ -2585,7 +2712,25 @@ async function act(action) {
     case "count":
       {
         let s = p.segments.find(s => s.id === p.active) || p.segments[0];
-        if (!p.done) change(() => s.rows = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, s.rows + Number(id))));
+
+        if (!p.done) {
+          const saved = change(() => {
+            const wasReached = s.target > 0 && s.rows >= s.target;
+
+            s.rows = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, s.rows + Number(id)));
+
+            if (s.target > 0) {
+              const reached = s.rows >= s.target;
+              if (reached !== wasReached) s.done = reached;
+            }
+          });
+
+          if (saved && Number(id) === 1) {
+            document.querySelector(".big-count")?.classList.add("count-jump");
+            document.querySelector(".count-plus")?.classList.add("count-pop");
+          }
+        }
+
         break
       }
     case "newSegment":
@@ -2597,10 +2742,20 @@ async function act(action) {
           target: null,
           done: false
         };
-        change(() => {
-          p.segments.push(s);
-          p.active = s.id
+
+        let v = await segmentEdit(p, s);
+
+        if (v) change(() => {
+          Object.assign(s, v);
+
+          if (s.target > 0 && s.rows >= s.target) {
+            s.done = true;
+          }
+
+          p.segments.unshift(s);
+          p.active = s.id;
         });
+
         break
       }
     case "selectSegment":
@@ -2615,7 +2770,18 @@ async function act(action) {
     case "editSegment":
       {
         let s = p.segments.find(s => s.id === id), v = await segmentEdit(p, s);
-        if (v) change(() => Object.assign(s, v));
+
+        if (v) change(() => {
+          const wasReached = s.target > 0 && s.rows >= s.target;
+
+          Object.assign(s, v);
+
+          if (s.target > 0) {
+            const reached = s.rows >= s.target;
+            if (reached !== wasReached) s.done = reached;
+          }
+        });
+
         break
       }
     case "segmentMenu":
